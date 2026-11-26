@@ -1,0 +1,28 @@
+Calcul : geometrie = jet_revJ_CFD_regions_directe_marque.stl, dossier_geometrie = geometrie/jet_revJ_CFD, debit_secondaire = None, debit_air = 0.322, U = 50, alpha = 0, derapage = 0, rho = 1.225, p_amb = 101325, mu = 1.8e-05, T_jet = 750, demi_avion = True, depart = 0, S_ref = 0.878, corde_ref = 0.7196, envergure_ref = 1.4, x_cg = 1.2589, z_cg = 0.0
+Aérodynamique externe (peau extérieure seule) :
+  Traînée  = 20.46 N   Cx = 0.0152
+  Portance = 11.62 N   Cz = 0.0086   finesse = 0.57
+  Moment de tangage au centre de gravité = -8.27 N·m   Cm = -0.0085 (positif : à cabrer)
+  Coefficients rapportés à S = 0.878 m² et à la corde 0.7196 m
+Avion complet (toutes les parois, conduits et compartiments compris) : à utiliser pour comparer des géométries à ouïes
+  Traînée des parois = 37.07 N   Portance = 13.97 N   Cz = 0.0104
+  Moment de tangage au centre de gravité = -9.80 N·m   Cm = -0.0101
+Propulsion, dans l'axe du vent :
+  Poussée aux faces moteur : 127.9 N (jet, moins l'air avalé et la pression sur les deux faces)
+  Pression des faces moyennée sur 200 itérations ; écart à la dernière : engine_face +4 Pa, jet_inlet +34 Pa
+  Traînée interne : 16.6 N (pression et frottement sur les conduits et le tube de poussée)
+  Poussée installée = poussée aux faces moteur - traînée interne = 111.3 N
+Effort net = traînée externe - poussée installée = -90.8 N (négatif : l'avion accélère)
+Températures (jet à 750 °C en sortie de turbine, parois adiabatiques) :
+  Air avalé à la face compresseur : 14.9 °C en moyenne, 15.8 °C au plus chaud
+  Parois internes (tube de poussée) : jusqu'à 699 °C (x = 1701 mm)
+  Peau extérieure : jusqu'à 458 °C (x = 2000 mm), 2 cm² au-dessus de 60 °C
+Face compresseur :
+  Giration : moyenne +0.0°, moyenne en valeur absolue 3.4°, maximum 23.6° (demi-avion : giration d'ensemble nulle par symétrie, seules les girations opposées des deux côtés apparaissent)
+  Distorsion DC60 = 0.093 (pression totale moyenne +947 Pa, secteur de 60° le plus pauvre +804 Pa, pression dynamique 1527 Pa) sur la dernière itération
+  DC60 sur 50 relevés (itérations 510 à 1000) : champ moyen 0.092 (pression totale moyenne +950 Pa, secteur le plus pauvre +810 Pa) ; instantanés 0.091 ± 0.002, de 0.087 à 0.096
+Débits entrants par les surfaces de mesure (kg/s, demi-avion : côté droit seul) : inlet_d +0.1543, vent_dorsale_d1 +0.0457, vent_ventrale1 +0.0331
+  Ouïes, total avion : +0.1246 kg/s
+Stabilisation, sur toutes les parois : dérive de la traînée +0.03 N, de la portance -0.13 N
+y+ moyen = 56 : 23 % de la surface sous 30, 73 % entre 30 et 100, 4 % au-dessus
+Cp sur la pièce : de -5.85 à 3.45

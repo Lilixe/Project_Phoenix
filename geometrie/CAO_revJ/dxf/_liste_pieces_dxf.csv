@@ -1,0 +1,27 @@
+fichier;piece;materiau;epaisseur_mm;L_mm;H_mm;aire_cm2;note
+cadre_F1.dxf;cadre_F1;CTP aviation 8 mm;8.0;59.1;110.3;46.4;cadre de fuselage, station x 334 mm
+cadre_F2.dxf;cadre_F2;CTP aviation 8 mm;8.0;98.1;185.9;122.6;cadre de fuselage, station x 704 mm
+cadre_F3.dxf;cadre_F3;CTP aviation 8 mm;8.0;105.8;195.1;113.1;cadre de fuselage, station x 1140 mm
+cadre_pare_feu.dxf;cadre_pare_feu;CTP 8 mm + inox 0,3 mm cote feu;8.0;104.9;185.6;111.6;cadre de fuselage, station x 1368 mm
+cadre_F5.dxf;cadre_F5;CTP aviation 8 mm, semelles carbone UD;8.0;96.4;169.2;103.0;cadre de fuselage, station x 1587 mm
+cadre_F6.dxf;cadre_F6;CTP aviation 8 mm, semelles carbone UD;8.0;83.5;152.2;76.8;cadre de fuselage, station x 1760 mm
+caisson_pont_superieur.dxf;pont superieur;carbone/mousse 10 mm;10.0;214.0;220.0;405.0;pont de caisson central, z +50
+caisson_pont_inferieur.dxf;pont inferieur;carbone/mousse 10 mm;10.0;214.0;220.0;405.0;pont de caisson central, z -52
+caisson_ame_D.dxf;ame laterale D;carbone/mousse 10 mm;10.0;214.0;102.0;217.7;ame de caisson central, y +102
+caisson_ame_G.dxf;ame laterale G;carbone/mousse 10 mm;10.0;214.0;102.0;217.7;ame de caisson central, y -102
+poutre_derive_D.dxf;poutre de derive D;carbone/mousse 14 mm;14.0;320.0;134.0;345.3;ame de derive, y +90, x 1480-1800
+poutre_derive_G.dxf;poutre de derive G;carbone/mousse 14 mm;14.0;320.0;134.0;345.3;ame de derive, y -90, x 1480-1800
+longeron_avant_ame.dxf;longeron avant;ame carbone/mousse, semelles UD;26.0;786.3;72.7;368.0;longeron avant
+longeron_arriere_ame.dxf;longeron arriere;ame carbone/mousse, semelles UD;20.0;582.5;32.2;116.7;longeron arriere
+nervure_y110.dxf;nervure y 110;CTP 3 mm ou carbone/mousse;3.0;1005.2;73.0;383.1;nervure d aile, y 110 mm — emplanture
+nervure_y180.dxf;nervure y 180;CTP 3 mm ou carbone/mousse;3.0;812.7;71.5;304.4;nervure d aile, y 180 mm — jonction becquet
+nervure_y250.dxf;nervure y 250;CTP 3 mm ou carbone/mousse;3.0;729.3;64.0;244.3;nervure d aile, y 250 mm
+nervure_y340.dxf;nervure y 340;CTP 3 mm ou carbone/mousse;3.0;622.0;54.3;176.6;nervure d aile, y 340 mm — fin de cellule
+nervure_y420.dxf;nervure y 420;CTP 3 mm ou carbone/mousse;3.0;526.6;45.7;163.6;nervure d aile, y 420 mm
+nervure_y550.dxf;nervure y 550;CTP 3 mm ou carbone/mousse;3.0;371.6;31.8;80.2;nervure d aile, y 550 mm
+nervure_y686.dxf;nervure y 686;CTP 3 mm ou carbone/mousse;3.0;209.2;17.2;24.4;nervure d aile, y 686 mm — bout d elevon
+derive_profil_pied.dxf;derive — profil de pied;gabarit;0.0;301.9;24.2;49.6;derive — profil de pied
+derive_profil_saumon.dxf;derive — profil de saumon;gabarit;0.0;114.7;9.2;7.2;derive — profil de saumon
+derive_ventrale_D.dxf;derive ventrale D;carbone/mousse 6 mm;6.0;240.0;95.0;156.2;derive ventrale, pied x 1720, y +40, inclinaison 35 deg
+derive_ventrale_G.dxf;derive ventrale G;carbone/mousse 6 mm;6.0;240.0;95.0;156.2;derive ventrale, pied x 1720, y -40, inclinaison 35 deg
+gabarits_sections_fuselage.dxf;gabarits de section, 21 stations;gabarit;0.0;0.0;0.0;0.0;sections tous les 100 mm, croix d axe reperee

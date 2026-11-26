@@ -1,0 +1,10 @@
+* text=auto
+
+# Geometrie de reference de la revision J : suivie en Git LFS.
+# A activer une seule fois sous Windows :  git lfs install
+geometrie/CAO_revJ/reference/revJ_geometrie_complete.stl       filter=lfs diff=lfs merge=lfs -text
+geometrie/CAO_revJ/reference/revJ_geometrie_complete_STEP.zip  filter=lfs diff=lfs merge=lfs -text
+
+# Fichiers de decoupe : binaires pour git, pas de fusion automatique
+*.dxf  -text
+*.png  binary

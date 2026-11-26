@@ -1,0 +1,260 @@
+{
+ "repere": "x nez->tuyère, y droite, z haut, mm ; z=0 sur l'axe turbine",
+ "regime": "JetCat P100-RX, régime maximal (154 000 tr/min), atmosphère standard niveau mer, statique",
+ "admission": {
+  "mdot_air_kg_s": 0.23,
+  "patch": "engine_face",
+  "x_mm": 1325.0,
+  "aire_mm2": 3739.3,
+  "diametre_mm": 69.0,
+  "rho_kg_m3": 1.225,
+  "vitesse_moyenne_m_s": 50.2,
+  "type": "sortie du domaine à débit massique imposé (flowRateOutletVelocity, valeur négative en entrée de turbine)",
+  "T_amb_K": 288.15,
+  "p_amb_Pa": 101325.0,
+  "aires_entrees_mm2": [
+   3159.7,
+   3159.7
+  ],
+  "sections": [
+   {
+    "x": 710,
+    "aire_mm2": 3771.5,
+    "v_m_s": 49.8
+   },
+   {
+    "x": 800,
+    "aire_mm2": 3823.4,
+    "v_m_s": 49.1
+   },
+   {
+    "x": 900,
+    "aire_mm2": 3998.5,
+    "v_m_s": 47.0
+   },
+   {
+    "x": 1000,
+    "aire_mm2": 3972.7,
+    "v_m_s": 47.3
+   },
+   {
+    "x": 1100,
+    "aire_mm2": 3852.7,
+    "v_m_s": 48.7
+   },
+   {
+    "x": 1140,
+    "aire_mm2": 3161.8,
+    "v_m_s": 59.4
+   },
+   {
+    "x": 1160,
+    "aire_mm2": 3739.3,
+    "v_m_s": 50.2
+   },
+   {
+    "x": 1200,
+    "aire_mm2": 3739.3,
+    "v_m_s": 50.2
+   },
+   {
+    "x": 1300,
+    "aire_mm2": 3739.3,
+    "v_m_s": 50.2
+   },
+   {
+    "x": 1320,
+    "aire_mm2": 3739.3,
+    "v_m_s": 50.2
+   }
+  ]
+ },
+ "jet": {
+  "patch": "jet_inlet",
+  "x_mm": 1570.0,
+  "aire_mm2": 1400.9,
+  "diametre_mm": 42.2,
+  "mdot_gaz_kg_s": 0.2352,
+  "mdot_carburant_kg_s": 0.0052,
+  "vitesse_m_s": 434.7,
+  "T_totale_K": 993.1,
+  "T_totale_C": 720.0,
+  "T_statique_K": 911.0,
+  "rho_kg_m3": 0.3862,
+  "mach": 0.74,
+  "poussee_statique_estimee_N": 102.2,
+  "type": "entrée à vitesse uniforme axiale + température ; p statique de sortie supposée ambiante (jet subsonique)",
+  "T_typique_C": "650-700 (glossaire projet) ; 720 = maximum de la fiche constructeur"
+ },
+ "carenage_entree": {
+  "style": "compact",
+  "rayon_exterieur_mm": 30.0,
+  "x_levre_mm": 648.0
+ },
+ "nez_entree": {
+  "actif": false
+ },
+ "air_secondaire": {
+  "patch": "aucun (supprimé)",
+  "x_mm": 1585.0,
+  "rayon_interieur_mm": 36.67,
+  "rayon_exterieur_mm": 54.0,
+  "aire_annulus_mm2": 4937.2,
+  "type": "l'annulus d'entrée de l'échappement est relié à un volume d'air réel (compartiment moteur) alimenté par les ouïes de la peau : aucune condition limite imposée, le débit d'air de refroidissement est un résultat du calcul (flux à travers les surfaces vent_*)",
+  "ouies": [
+   {
+    "nom": "dorsale_d1",
+    "face": "top",
+    "x_mm": [
+     1350.0,
+     1468.0
+    ],
+    "y_mm": [
+     32.0,
+     76.0
+    ],
+    "aire_brute_mm2": 5192.0,
+    "passage_libre_grille": 0.663,
+    "largeur_cfd_mm": 29.19,
+    "aire_efficace_cfd_mm2": 3444.0,
+    "surface_de_mesure": "vent_dorsale_d1 (jet_revD_CFD_ouvertures.stl)"
+   },
+   {
+    "nom": "dorsale_g1",
+    "face": "top",
+    "x_mm": [
+     1350.0,
+     1468.0
+    ],
+    "y_mm": [
+     -76.0,
+     -32.0
+    ],
+    "aire_brute_mm2": 5192.0,
+    "passage_libre_grille": 0.663,
+    "largeur_cfd_mm": 29.19,
+    "aire_efficace_cfd_mm2": 3444.0,
+    "surface_de_mesure": "vent_dorsale_g1 (jet_revD_CFD_ouvertures.stl)"
+   }
+  ],
+  "aire_brute_totale_mm2": 10384.0,
+  "aire_efficace_totale_mm2": 6888.0,
+  "mode_grille": "equiv",
+  "sections_passage_compartiment_mm2": [
+   {
+    "x": 1330,
+    "aire_mm2": 0.0
+   },
+   {
+    "x": 1400,
+    "aire_mm2": 9818.3
+   },
+   {
+    "x": 1450,
+    "aire_mm2": 9559.0
+   },
+   {
+    "x": 1500,
+    "aire_mm2": 6198.8
+   },
+   {
+    "x": 1512,
+    "aire_mm2": 6932.2
+   },
+   {
+    "x": 1530,
+    "aire_mm2": 6932.2
+   },
+   {
+    "x": 1545,
+    "aire_mm2": 8935.3
+   },
+   {
+    "x": 1560,
+    "aire_mm2": 8697.3
+   },
+   {
+    "x": 1575,
+    "aire_mm2": 0.0
+   },
+   {
+    "x": 1584,
+    "aire_mm2": 0.0
+   }
+  ],
+  "hypotheses": "écran thermique plein (cylindre Ø120) jusqu'à x=1545 ; cadre F5 plaque pleine hors de son ouverture ; berceaux, longerons, pions, poutres de dérive et demi-ailes solides ; pas de câbles ni d'autres équipements dans le compartiment ; paroi lisse, air ambiant"
+ },
+ "sortie_tuyau": {
+  "patch": "sortie_tuyau (ouverture, plan x=1950)",
+  "aire_mm2": 6082.1
+ },
+ "entrees_air": {
+  "patches": [
+   "inlet_d",
+   "inlet_g"
+  ],
+  "plan_x_mm": 648.0,
+  "aires_mm2": [
+   3159.7,
+   3159.7
+  ],
+  "levre": "entrée en écope type Mirage III, variante B : lèvre à x=620, bouche en D (demi-largeur 37, hauteur ±50 mm), face avant creusée de 26 mm, cloche p=2.2 jusqu'à l'alésage Ø49"
+ },
+ "sections_echappement": [
+  {
+   "x": 1575,
+   "aire_mm2": 7808.3
+  },
+  {
+   "x": 1590,
+   "aire_mm2": 8992.0
+  },
+  {
+   "x": 1620,
+   "aire_mm2": 8011.8
+  },
+  {
+   "x": 1700,
+   "aire_mm2": 7457.6
+  },
+  {
+   "x": 1800,
+   "aire_mm2": 6881.6
+  },
+  {
+   "x": 1900,
+   "aire_mm2": 6328.7
+  },
+  {
+   "x": 1945,
+   "aire_mm2": 6087.4
+  }
+ ],
+ "controles": {
+  "corps_valide": true,
+  "corps_volume_L": 74.139,
+  "stl_aretes_par_triangle": {
+   "2": 249581,
+   "4": 8
+  },
+  "interferences_fluide_pieces": [
+   [
+    "fluide_compartiment",
+    "gaine",
+    13.9
+   ],
+   [
+    "fluide_compartiment",
+    "grille_dorsale_d1",
+    2640.3
+   ],
+   [
+    "fluide_compartiment",
+    "grille_dorsale_g1",
+    2640.3
+   ]
+  ],
+  "volume_fluide_admission_cm3": 2617.9,
+  "volume_fluide_echappement_cm3": 2707.5
+ }
+}

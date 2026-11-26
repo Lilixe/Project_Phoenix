@@ -1,0 +1,49 @@
+# ───────────── environnements, caches, IDE ─────────────
+.venv/
+__pycache__/
+*.pyc
+.vscode/
+
+# ───────────── SECRETS : ne jamais committer ─────────────
+# Les scripts les lisent depuis ces fichiers ; aucun jeton n'est en dur dans le code.
+discord_bot.json
+discord_webhook.txt
+*.token
+*.secret
+.env
+
+# ───────────── maillages et geometries binaires (1,2 Go) ─────────────
+# Regenerables par les scripts de geometrie/ et revE/cfd/.
+*.stl
+*.step
+*.stp
+*.igs
+*.iges
+*.npy
+*.zip
+*.gz
+*.7z
+*.rar
+*.tar
+*.tar.*
+*.vtk
+*.vtu
+*.vtp
+*.foam
+
+# ───────────── cas de calcul et archives (6 Go) ─────────────
+cas_openfoam/
+archives/
+**/_obsolete/
+**/_V1R_tmp/
+**/_t/
+
+# ───────────── sorties volumineuses ou generees ─────────────
+resultats/incidence_*/visualisation.html
+outils/ParaViewGlance.html
+*.log
+!placard_revJ/*.log
+
+# ───────────── exception : geometrie de reference rev J, suivie en Git LFS ─────────────
+!geometrie/CAO_revJ/reference/revJ_geometrie_complete.stl
+!geometrie/CAO_revJ/reference/revJ_geometrie_complete_STEP.zip

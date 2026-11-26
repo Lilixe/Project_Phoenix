@@ -1,0 +1,48 @@
+triangles 61000   watertight True   volume 60123 cm3   aire 36216 cm2
+composantes connexes : 1   euler -18
+encombrement x 1.5..2000.0  y -700.0..700.0  z -119.8..364.9
+engine_face  x 1375 : 227 facettes, aire 5280.4 mm2, Ø equivalent 82.0 mm, r_max 41.0
+jet_inlet    x 1610 : 238 facettes, aire 2123.5 mm2, Ø equivalent 52.0 mm, r_max 26.0
+
+grille [374 261 127] (12.4 M voxels)
+voxels solides 340560  (73561 cm3)
+regions de vide : 1
+
+point                          region   solide relie a l'exterieur
+amont (reference)                   1    False oui
+bouche droite x 660                 1    False oui
+conduit x 760 droit                 1    False oui
+conduit x 900 droit                 1    False oui
+conduit x 1100 droit                1    False oui
+fusion x 1260                       1    False oui
+conduit O82 x 1340                  1    False oui
+juste devant engine_face            1    False oui
+bouche gauche x 660                 1    False oui
+conduit x 900 gauche                1    False oui
+juste devant jet_inlet              1    False oui
+tube x 1800                         1    False oui
+sortie tuyere                       1    False oui
+baie x 1450 haut                    1    False oui
+baie x 1500 bas                     1    False oui
+baie x 1700                         1    False oui
+annulaire de culot                  1    False oui
+bouche ecope dorsale                0     True SOLIDE
+bouche ecope ventrale               0     True SOLIDE
+ouie dorsale droite                 1    False oui
+ouie ventrale                       1    False oui
+
+PROBLEME sur : bouche ecope dorsale, bouche ecope ventrale
+
+=== chemins continus (test exact sur la triangulation, hors voxelisation) ===
+bouche droite -> face   781 points, 0 dans le solide
+      chemin libre de la bouche a la baie
+bouche gauche -> face   781 points, 0 dans le solide
+      chemin libre de la bouche a la baie
+jet -> sortie           241 points, 0 dans le solide
+      chemin libre de la bouche a la baie
+baie -> culot           301 points, 0 dans le solide
+      chemin libre de la bouche a la baie
+ecope dorsale droite    241 points, 0 dans le solide
+      chemin libre de la bouche a la baie
+ecope ventrale          241 points, 0 dans le solide
+      chemin libre de la bouche a la baie

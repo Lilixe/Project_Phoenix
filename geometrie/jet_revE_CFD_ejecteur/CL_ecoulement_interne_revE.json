@@ -1,0 +1,300 @@
+{
+ "repere": "x nez->tuyere, y droite, z haut, mm ; z=0 sur l'axe turbine",
+ "revision": "E (longueur 2000, DX = +50 par rapport a la revision D)",
+ "regime": "KingTech K-142G4, regime maximal, atmosphere standard niveau mer",
+ "turbine": {
+  "modele": "KingTech K-142G4",
+  "poussee_nominale_N": 140,
+  "masse_g": 1300,
+  "diametre_mm": 92,
+  "longueur_mm": 235,
+  "conso_g_min": 440,
+  "EGT_max_C": 750
+ },
+ "admission": {
+  "mdot_air_kg_s": 0.322,
+  "patch": "engine_face",
+  "x_mm": 1375.0,
+  "aire_mm2": 5281.0,
+  "diametre_mm": 82.0,
+  "rho_kg_m3": 1.225,
+  "vitesse_moyenne_m_s": 49.8,
+  "type": "sortie du domaine a debit massique impose (flowRateOutletVelocity, valeur negative en entree de turbine)",
+  "T_amb_K": 288.15,
+  "p_amb_Pa": 101325.0,
+  "aires_entrees_mm2": [
+   3126.5,
+   3126.5
+  ],
+  "tube_de_capture_a_50ms_mm2": 5257.1,
+  "rapport_de_debit_a_50ms": 0.84,
+  "sections": [
+   {
+    "x": 700,
+    "aire_mm2": 6253.0,
+    "v_m_s": 42.0
+   },
+   {
+    "x": 760,
+    "aire_mm2": 5445.4,
+    "v_m_s": 48.3
+   },
+   {
+    "x": 830,
+    "aire_mm2": 5284.2,
+    "v_m_s": 49.7
+   },
+   {
+    "x": 900,
+    "aire_mm2": 5284.2,
+    "v_m_s": 49.7
+   },
+   {
+    "x": 980,
+    "aire_mm2": 5284.2,
+    "v_m_s": 49.7
+   },
+   {
+    "x": 1060,
+    "aire_mm2": 5284.2,
+    "v_m_s": 49.7
+   },
+   {
+    "x": 1140,
+    "aire_mm2": 5284.2,
+    "v_m_s": 49.7
+   },
+   {
+    "x": 1180,
+    "aire_mm2": 5284.2,
+    "v_m_s": 49.7
+   },
+   {
+    "x": 1200,
+    "aire_mm2": 5281.0,
+    "v_m_s": 49.8
+   },
+   {
+    "x": 1260,
+    "aire_mm2": 5281.0,
+    "v_m_s": 49.8
+   },
+   {
+    "x": 1330,
+    "aire_mm2": 5281.0,
+    "v_m_s": 49.8
+   },
+   {
+    "x": 1370,
+    "aire_mm2": 5281.0,
+    "v_m_s": 49.8
+   }
+  ]
+ },
+ "jet": {
+  "patch": "jet_inlet",
+  "x_mm": 1610.0,
+  "aire_mm2": 2123.7,
+  "diametre_mm": 52.0,
+  "mdot_gaz_kg_s": 0.3293,
+  "mdot_carburant_kg_s": 0.00733,
+  "vitesse_m_s": 416.3,
+  "T_totale_K": 1023.1,
+  "T_totale_C": 750.0,
+  "T_statique_K": 947.8,
+  "rho_kg_m3": 0.3725,
+  "mach": 0.69,
+  "poussee_brute_momentum_N": 137.1,
+  "type": "entree a vitesse uniforme axiale + temperature ; p statique de sortie supposee ambiante (jet subsonique)",
+  "note": "le triplet (V, T_statique, rho) est resolu pour que rho*A*V = mdot a la section geometrique du disque ; ne pas reutiliser les valeurs de la revision D (A = 1400,9 mm2, 0,2352 kg/s, 434,7 m/s), qui correspondent a la P100-RX"
+ },
+ "carenage_entree": {
+  "style": "joue + levre en fleche inverse",
+  "rayon_exterieur_mm": 38.0,
+  "x_levre_mm": 670.0,
+  "fleche_levre_deg": 28.0,
+  "alesage_levre_mm": 67.4,
+  "alesage_branche_mm": 58.0,
+  "axe_a_la_levre_y_mm": 134.0
+ },
+ "air_secondaire": {
+  "patch": "aucun (resultat du calcul)",
+  "annulaire_entree_echappement": {
+   "x_mm": [
+    1616.0,
+    1635.0
+   ],
+   "rayon_interieur_mm": 44.0,
+   "rayon_exterieur_mm": 53.5,
+   "aire_mm2": 2909.9,
+   "ouvert": true
+  },
+  "sortie_baie_culot": {
+   "x_mm": 1994.0,
+   "aire_mm2": 3308.4,
+   "surface_de_mesure": "sortie_baie"
+  },
+  "ouies": [
+   {
+    "nom": "dorsale_d1",
+    "face": "top",
+    "x_mm": [
+     1400.0,
+     1530.0
+    ],
+    "y_mm": [
+     28.0,
+     78.0
+    ],
+    "aire_brute_mm2": 6500.0,
+    "passage_libre_grille": 0.663,
+    "largeur_cfd_mm": 33.15,
+    "aire_efficace_cfd_mm2": 4309.5,
+    "surface_de_mesure": "vent_dorsale_d1 (jet_revE_CFD_ouvertures.stl)"
+   },
+   {
+    "nom": "dorsale_g1",
+    "face": "top",
+    "x_mm": [
+     1400.0,
+     1530.0
+    ],
+    "y_mm": [
+     -78.0,
+     -28.0
+    ],
+    "aire_brute_mm2": 6500.0,
+    "passage_libre_grille": 0.663,
+    "largeur_cfd_mm": 33.15,
+    "aire_efficace_cfd_mm2": 4309.5,
+    "surface_de_mesure": "vent_dorsale_g1 (jet_revE_CFD_ouvertures.stl)"
+   },
+   {
+    "nom": "ventrale1",
+    "face": "bottom",
+    "x_mm": [
+     1420.0,
+     1550.0
+    ],
+    "y_mm": [
+     -35.0,
+     35.0
+    ],
+    "aire_brute_mm2": 9100.0,
+    "passage_libre_grille": 0.672,
+    "largeur_cfd_mm": 47.04,
+    "aire_efficace_cfd_mm2": 6115.2,
+    "surface_de_mesure": "vent_ventrale1 (jet_revE_CFD_ouvertures.stl)"
+   }
+  ],
+  "aire_brute_totale_mm2": 22100.0,
+  "aire_efficace_totale_mm2": 14734.2,
+  "mode_grille": "equiv (fente retrecie a la largeur equivalente ; barreaux non modelises)",
+  "sections_passage_compartiment_mm2": [
+   {
+    "x": 1420,
+    "aire_mm2": 18353.0
+   },
+   {
+    "x": 1480,
+    "aire_mm2": 17261.0
+   },
+   {
+    "x": 1540,
+    "aire_mm2": 15839.0
+   },
+   {
+    "x": 1600,
+    "aire_mm2": 14438.8
+   },
+   {
+    "x": 1700,
+    "aire_mm2": 10215.4
+   },
+   {
+    "x": 1850,
+    "aire_mm2": 5157.4
+   }
+  ],
+  "hypotheses": "ecran thermique plein (cylindre Ø104) de x 1368 a 1616 ; tube de poussee double paroi ; cadres, berceaux et poutres de derive non modelises dans la baie ; paroi lisse, air ambiant"
+ },
+ "sortie_tuyau": {
+  "patch": "sortie_tuyau (plan x = 1990)",
+  "aire_mm2": 6197.9
+ },
+ "veine_chaude": {
+  "sections": [
+   {
+    "x": 1700,
+    "aire_mm2": 9160.9
+   },
+   {
+    "x": 1900,
+    "aire_mm2": 7854.0
+   }
+  ],
+  "profil_exterieur_tube": [
+   [
+    1635.0,
+    56.0
+   ],
+   [
+    1840.0,
+    56.0
+   ],
+   [
+    1890.0,
+    52.0
+   ],
+   [
+    1940.0,
+    48.5
+   ],
+   [
+    2000.0,
+    46.0
+   ]
+  ],
+  "profil_interieur_tube": [
+   [
+    1635.0,
+    54.0
+   ],
+   [
+    1840.0,
+    54.0
+   ],
+   [
+    1890.0,
+    50.0
+   ],
+   [
+    1940.0,
+    46.5
+   ],
+   [
+    2000.0,
+    44.0
+   ]
+  ],
+  "note": "variante V2B : confinement Ø112 de V2A conserve jusqu'a x 1840, sortie Ø88 de V1P ; la poupe de la revision E est elargie en consequence (demi-largeur 62 et demi-hauteur 60/62 a x 2000) pour contenir le tube et degager un annulaire de culot"
+ },
+ "entrees_air": {
+  "patches": [
+   "inlet_d",
+   "inlet_g"
+  ],
+  "plan_x_mm": 700.0,
+  "aires_mm2": [
+   3126.5,
+   3126.5
+  ],
+  "levre": "levre en fleche inverse de 28 deg a x 670 (bord exterieur en avant) ; alesage Ø67,4 a la levre, cloche jusqu'a Ø58 a x 790, puis branche constante"
+ },
+ "variante": "ejecteur",
+ "controles": {
+  "corps_valide": true,
+  "corps_volume_L": 63.502,
+  "corps_aire_cm2": 38214.5
+ }
+}

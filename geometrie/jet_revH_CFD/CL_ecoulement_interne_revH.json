@@ -1,0 +1,327 @@
+{
+ "repere": "x nez->tuyere, y droite, z haut, mm ; z=0 sur l'axe turbine",
+ "revision": "H = entree caret plaquee (diverter 6 mm, bouche 56x64 centree a z -56, l'aile passe au-dessus) + fusion progressive a aire constante ; ecopes d'ouie retirees",
+ "regime": "KingTech K-142G4, regime maximal, atmosphere standard niveau mer",
+ "turbine": {
+  "modele": "KingTech K-142G4",
+  "poussee_nominale_N": 140,
+  "masse_g": 1300,
+  "diametre_mm": 92,
+  "longueur_mm": 235,
+  "conso_g_min": 440,
+  "EGT_max_C": 750
+ },
+ "admission": {
+  "mdot_air_kg_s": 0.322,
+  "patch": "engine_face",
+  "x_mm": 1375.0,
+  "aire_mm2": 5281.0,
+  "diametre_mm": 82.0,
+  "rho_kg_m3": 1.225,
+  "vitesse_moyenne_m_s": 49.8,
+  "type": "sortie du domaine a debit massique impose (flowRateOutletVelocity, valeur negative en entree de turbine)",
+  "T_amb_K": 288.15,
+  "p_amb_Pa": 101325.0,
+  "aires_entrees_mm2": [
+   3161.2,
+   3161.2
+  ],
+  "tube_de_capture_a_50ms_mm2": 5257.1,
+  "rapport_de_debit_a_50ms": 0.83,
+  "sections": [
+   {
+    "x": 700,
+    "aire_mm2": 6420.4,
+    "v_m_s": 40.9
+   },
+   {
+    "x": 760,
+    "aire_mm2": 5472.2,
+    "v_m_s": 48.0
+   },
+   {
+    "x": 830,
+    "aire_mm2": 5284.2,
+    "v_m_s": 49.7
+   },
+   {
+    "x": 900,
+    "aire_mm2": 5284.2,
+    "v_m_s": 49.7
+   },
+   {
+    "x": 980,
+    "aire_mm2": 5284.2,
+    "v_m_s": 49.7
+   },
+   {
+    "x": 1060,
+    "aire_mm2": 5284.2,
+    "v_m_s": 49.7
+   },
+   {
+    "x": 1140,
+    "aire_mm2": 5284.2,
+    "v_m_s": 49.7
+   },
+   {
+    "x": 1180,
+    "aire_mm2": 5284.2,
+    "v_m_s": 49.7
+   },
+   {
+    "x": 1200,
+    "aire_mm2": 5281.0,
+    "v_m_s": 49.8
+   },
+   {
+    "x": 1260,
+    "aire_mm2": 5281.0,
+    "v_m_s": 49.8
+   },
+   {
+    "x": 1330,
+    "aire_mm2": 5281.0,
+    "v_m_s": 49.8
+   },
+   {
+    "x": 1370,
+    "aire_mm2": 5281.0,
+    "v_m_s": 49.8
+   }
+  ]
+ },
+ "jet": {
+  "patch": "jet_inlet",
+  "x_mm": 1610.0,
+  "aire_mm2": 2123.7,
+  "diametre_mm": 52.0,
+  "mdot_gaz_kg_s": 0.3293,
+  "mdot_carburant_kg_s": 0.00733,
+  "vitesse_m_s": 416.3,
+  "T_totale_K": 1023.1,
+  "T_totale_C": 750.0,
+  "T_statique_K": 947.8,
+  "rho_kg_m3": 0.3725,
+  "mach": 0.69,
+  "poussee_brute_momentum_N": 137.1,
+  "type": "entree a vitesse uniforme axiale + temperature ; p statique de sortie supposee ambiante (jet subsonique)",
+  "note": "le triplet (V, T_statique, rho) est resolu pour que rho*A*V = mdot a la section geometrique du disque ; ne pas reutiliser les valeurs de la revision D (A = 1400,9 mm2, 0,2352 kg/s, 434,7 m/s), qui correspondent a la P100-RX"
+ },
+ "carenage_entree": {
+  "style": "entree caret type F-22 plaquee au flanc, capot 3,5 mm",
+  "diverter_mm": {
+   "x640": 5.9,
+   "x700": -0.9
+  },
+  "couche_limite_flanc_mm": {
+   "x640": 12.8,
+   "x700": 13.8
+  },
+  "x_levre_mm": 648.0,
+  "fleche_plan_deg": 50.0,
+  "fleche_profil_deg": 18.0,
+  "alesage_levre_mm": 67.4,
+  "alesage_branche_mm": 58.0,
+  "axe_a_la_levre_y_mm": 134.0
+ },
+ "air_secondaire": {
+  "patch": "aucun (resultat du calcul)",
+  "annulaire_entree_echappement": {
+   "x_mm": [
+    1616.0,
+    1635.0
+   ],
+   "rayon_interieur_mm": 44.0,
+   "rayon_exterieur_mm": 53.5,
+   "aire_mm2": 6785.8,
+   "ouvert": true
+  },
+  "sortie_baie_culot": {
+   "x_mm": 1994.0,
+   "aire_mm2": 3308.4,
+   "surface_de_mesure": "sortie_baie"
+  },
+  "ouies": [
+   {
+    "nom": "dorsale_d1",
+    "face": "top",
+    "x_mm": [
+     1400.0,
+     1530.0
+    ],
+    "y_mm": [
+     28.0,
+     78.0
+    ],
+    "aire_brute_mm2": 6500.0,
+    "passage_libre_grille": 0.663,
+    "largeur_cfd_mm": 33.15,
+    "aire_efficace_cfd_mm2": 4309.5,
+    "surface_de_mesure": "vent_dorsale_d1 (jet_revE_CFD_ouvertures.stl)"
+   },
+   {
+    "nom": "dorsale_g1",
+    "face": "top",
+    "x_mm": [
+     1400.0,
+     1530.0
+    ],
+    "y_mm": [
+     -78.0,
+     -28.0
+    ],
+    "aire_brute_mm2": 6500.0,
+    "passage_libre_grille": 0.663,
+    "largeur_cfd_mm": 33.15,
+    "aire_efficace_cfd_mm2": 4309.5,
+    "surface_de_mesure": "vent_dorsale_g1 (jet_revE_CFD_ouvertures.stl)"
+   },
+   {
+    "nom": "ventrale1",
+    "face": "bottom",
+    "x_mm": [
+     1420.0,
+     1550.0
+    ],
+    "y_mm": [
+     -35.0,
+     35.0
+    ],
+    "aire_brute_mm2": 9100.0,
+    "passage_libre_grille": 0.672,
+    "largeur_cfd_mm": 47.04,
+    "aire_efficace_cfd_mm2": 6115.2,
+    "surface_de_mesure": "vent_ventrale1 (jet_revE_CFD_ouvertures.stl)"
+   }
+  ],
+  "aire_brute_totale_mm2": 22100.0,
+  "aire_efficace_totale_mm2": 14734.2,
+  "mode_grille": "equiv ; fentes affleurantes. Les ecopes surelevees de la revision G sont retirees : +151 Pa seulement sur le plenum avant, mais air aspire au culot x13 (0,026 contre 0,002 kg/s) et peau au-dessus de 60 C x3",
+  "sections_passage_compartiment_mm2": [
+   {
+    "x": 1580,
+    "aire_mm2": 14901.0
+   },
+   {
+    "x": 1600,
+    "aire_mm2": 14438.8
+   },
+   {
+    "x": 1700,
+    "aire_mm2": 10215.4
+   },
+   {
+    "x": 1800,
+    "aire_mm2": 6707.2
+   },
+   {
+    "x": 1900,
+    "aire_mm2": 5027.0
+   }
+  ],
+  "hypotheses": "ecran thermique plein (cylindre Ø104) de x 1368 a 1616 ; tube de poussee double paroi ; cadres, berceaux et poutres de derive non modelises dans la baie ; paroi lisse, air ambiant"
+ },
+ "sortie_tuyau": {
+  "patch": "sortie_tuyau (plan x = 1990)",
+  "aire_mm2": 6197.9
+ },
+ "veine_chaude": {
+  "sections": [
+   {
+    "x": 1700,
+    "aire_mm2": 9160.9
+   },
+   {
+    "x": 1900,
+    "aire_mm2": 7635.6
+   }
+  ],
+  "profil_exterieur_tube": [
+   [
+    1635.0,
+    56.0
+   ],
+   [
+    1840.0,
+    56.0
+   ],
+   [
+    1890.0,
+    52.0
+   ],
+   [
+    1940.0,
+    48.5
+   ],
+   [
+    2000.0,
+    46.0
+   ]
+  ],
+  "profil_interieur_tube": [
+   [
+    1635.0,
+    54.0
+   ],
+   [
+    1840.0,
+    54.0
+   ],
+   [
+    1890.0,
+    50.0
+   ],
+   [
+    1940.0,
+    46.5
+   ],
+   [
+    2000.0,
+    44.0
+   ]
+  ],
+  "note": "ejecteur : variante V2B, confinement Ø112 de V2A conserve jusqu'a x 1840, sortie Ø88 de V1P ; la poupe de la revision E est elargie en consequence (demi-largeur 62 et demi-hauteur 60/62 a x 2000) pour contenir le tube et degager un annulaire de culot"
+ },
+ "entrees_air": {
+  "patches": [
+   "inlet_d",
+   "inlet_g"
+  ],
+  "plan_x_mm": 700.0,
+  "aires_mm2": [
+   3161.2,
+   3161.2
+  ],
+  "levre": "bouche caret 56 x 64 (demi-largeur 28, demi-hauteur 32, exposant 4, devers 12 deg), centre a z -56 : le haut du capot est a z -20,8 et l'extrados d'emplanture a z -10, l'aile passe au-dessus ; plan de levre rake de 50 deg en plan et 18 deg en profil, reference x 648"
+ },
+ "variante": "ejecteur",
+ "controles": {
+  "corps_valide": true,
+  "corps_volume_L": 62.648,
+  "corps_aire_cm2": 38434.0,
+  "triangles": 50752,
+  "composantes_connexes": 1,
+  "regions_de_vide": 1,
+  "pattes_de_tube": "bornees au rayon de peau reel par direction (78,1 mm a 90 deg, 84,3 a 210 et 330) : elles depassaient de 18 mm au-dessus en revision G"
+ },
+ "fusion": {
+  "x_branches_jointives": 1210.0,
+  "x_fin_fusion": 1300.0,
+  "pente_branches_deg": 3.4,
+  "section_entree": "ellipse 116 x 58 mm",
+  "section_sortie": "cercle Ø82",
+  "aire_mm2": [
+   5281,
+   5281
+  ],
+  "tranquillisation_mm": 75.0,
+  "surfaces_de_mesure": [
+   "fusion_x1210",
+   "fusion_x1255",
+   "fusion_x1300",
+   "fusion_x1340"
+  ],
+  "motif": "la fusion en Y de la revision G perdait 0,31 q sur 90 mm, avec des branches a 23 deg"
+ }
+}

@@ -1,0 +1,22 @@
+Conduits d'entrée (x < 1140)           +0.92 N  (pression   +0.45, frottement +0.46), p moyen   -334 Pa, aire   894 cm²
+     faces tournées vers l'arrière (culots, cloisons avant)   +0.01 N, x 590-590, r 82-90, aire projetée    357 mm², p moyen    -42 Pa
+     faces tournées vers l'avant (cloisons arrière, cadres)   +0.05 N, x 597-767, r 78-101, aire projetée     74 mm², p moyen   +697 Pa
+     parois longitudinales / obliques                         +0.85 N, x 514-1139, r 9-127, aire projetée  11831 mm², p moyen   -336 Pa
+Fusion en Y + manchon (1140-1328)      +1.02 N  (pression   +0.82, frottement +0.20), p moyen   -697 Pa, aire   581 cm²
+     faces tournées vers l'arrière (culots, cloisons avant)   +0.92 N, x 1210-1294, r 6-41, aire projetée    666 mm², p moyen  -1387 Pa
+     faces tournées vers l'avant (cloisons arrière, cadres)   +0.02 N, x 1209-1210, r 35-57, aire projetée    547 mm², p moyen    +40 Pa
+     parois longitudinales / obliques                         +0.07 N, x 1141-1326, r 0-110, aire projetée   4716 mm², p moyen   -696 Pa
+Plénum avant (1328-1475)               +4.16 N  (pression   +4.13, frottement +0.03), p moyen   -269 Pa, aire   315 cm²
+     faces tournées vers l'arrière (culots, cloisons avant)   +4.05 N, x 1368-1420, r 52-106, aire projetée  13205 mm², p moyen   -306 Pa
+     faces tournées vers l'avant (cloisons arrière, cadres)   +0.14 N, x 1386-1457, r 91-110, aire projetée    296 mm², p moyen   +468 Pa
+     parois longitudinales / obliques                         -0.03 N, x 1328-1475, r 88-110, aire projetée   1011 mm², p moyen   -254 Pa
+Turbine : écran Ø120 + tuyère          +0.10 N  (pression   +0.01, frottement +0.08), p moyen   -451 Pa, aire   320 cm²
+     parois longitudinales / obliques                         +0.10 N, x 1328-1590, r 41-52, aire projetée     37 mm², p moyen   -451 Pa
+Plénum arrière (1475-1590)             -0.04 N  (pression   -0.08, frottement +0.03), p moyen   -259 Pa, aire   276 cm²
+     faces tournées vers l'avant (cloisons arrière, cadres)   +0.09 N, x 1530-1550, r 85-93, aire projetée    161 mm², p moyen   +584 Pa
+     parois longitudinales / obliques                         -0.14 N, x 1476-1590, r 83-109, aire projetée   1396 mm², p moyen   -264 Pa
+Tube de poussée (x > 1590)            +10.46 N  (pression   +1.04, frottement +9.42), p moyen    +11 Pa, aire  1914 cm²
+     faces tournées vers l'arrière (culots, cloisons avant)   +1.51 N, x 1616-1768, r 29-86, aire projetée   7206 mm², p moyen   -210 Pa
+     faces tournées vers l'avant (cloisons arrière, cadres)   -0.08 N, x 1650-1650, r 29-84, aire projetée   1442 mm², p moyen    -53 Pa
+     parois longitudinales / obliques                         +9.02 N, x 1591-1999, r 26-108, aire projetée   6520 mm², p moyen    +21 Pa
+Total                                 +16.60 N
