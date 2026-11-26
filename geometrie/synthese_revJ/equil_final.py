@@ -2,7 +2,11 @@
 # -*- coding: utf-8 -*-
 """Polaire equilibree et performances aux CG DEFINITIFS (drapage mixte)."""
 import math
-exec(open("/home/claude/revJ/equilibrage/equil.py").read().split("print('\\n=== 5.")[0])
+# --- chemins resolus par rapport au depot (voir GIT.md) ---
+import os as _os
+_ICI = _os.path.dirname(_os.path.abspath(__file__))
+_GEO = _os.path.dirname(_ICI)   # dossier geometrie/
+exec(open(_os.path.join(_GEO, 'equilibrage_revJ', 'equil.py')).read().split("print('\\n=== 5.")[0])
 FOYER = 1306.6
 ETATS = [(1257.0, 9907., 'selle pleine, cellules vides'),
          (1241.1, 11564., 'cellules a 50 %'),

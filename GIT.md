@@ -58,4 +58,13 @@ git push -u origin main
   ils y entrent par accident, **changer le jeton Discord** — le retirer de
   l'historique ne suffit pas.
 - Après toute régénération de la CAO, `geometrie/CAO_revJ/` est entièrement
-  reconstructible : `python geomJ.py`, `cao_dxf.py`, `cao_3d.py`.
+  reconstructible : `python cao_dxf.py`, puis `cao_3d.py`, puis
+  `nomenclature_cao.py` — `geomJ.py` est un module, il ne se lance pas seul.
+- Ne jamais valider un commit qui touche `geometrie/CAO_revJ/reference/` depuis
+  une machine **sans git-lfs installé** : le filtre de nettoyage ne tournerait
+  pas et les 21 Mo de maillage entreraient en clair dans l'historique. Sur une
+  telle machine les deux fichiers apparaissent en permanence comme modifiés ;
+  c'est normal, il n'y a rien à valider. Vérifier avec `git lfs status`.
+- Les scripts n'ont plus aucun chemin absolu : ils se repèrent par
+  `__file__`. Ne pas réintroduire de chemin en dur, sinon le dépôt redevient
+  inutilisable sur une autre machine.

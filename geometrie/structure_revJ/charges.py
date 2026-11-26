@@ -3,7 +3,11 @@
 """Revision J — calcul de charges et pre-dimensionnement structural."""
 import math, sys
 import numpy as np
-sys.path.insert(0, '/home/claude/revE')
+# --- chemins resolus par rapport au depot (voir GIT.md) ---
+import os as _os
+_ICI = _os.path.dirname(_os.path.abspath(__file__))
+_GEO = _os.path.dirname(_ICI)   # dossier geometrie/
+sys.path.insert(0, _GEO)
 import geomE as g
 g.Z_ROOT, g.ANH = -20.0, 6.0
 from geomE import le_x, TE_X, LERX_APEX, LERX_Y, Y_TIP, TAN_S

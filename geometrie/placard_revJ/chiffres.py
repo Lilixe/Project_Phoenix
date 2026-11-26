@@ -2,7 +2,11 @@
 # -*- coding: utf-8 -*-
 """Consolidation des chiffres du placard : configuration rev J, drapage mixte."""
 import math, sys
-sys.path.insert(0, '/home/claude/revJ/modes')
+# --- chemins resolus par rapport au depot (voir GIT.md) ---
+import os as _os
+_ICI = _os.path.dirname(_os.path.abspath(__file__))
+_GEO = _os.path.dirname(_ICI)   # dossier geometrie/
+sys.path.insert(0, _os.path.join(_GEO, 'modes_revJ'))
 S, C, MAC, FOYER, G, RHO = 0.878, 0.7196, 719.6, 1306.6, 9.80665, 1.225
 POUSSEE_BASSE, POUSSEE_104 = 112.0, 79.5
 # masses du modele voxelique (drapage D2) puis corrections

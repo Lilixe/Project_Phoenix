@@ -22,6 +22,8 @@ thermique et fabrication.
 |---|---|
 | `geometrie/` | géométries CFD par révision, notes de révision, dossiers de calcul |
 | `geometrie/CAO_revJ/` | **dossier CAO de fabrication** : 33 DXF de découpe, 14 pièces 3D, nomenclature cotée |
+| `geometrie/geomE.py` | forme externe de référence (révision E2) — **socle de toute la géométrie** |
+| `geometrie/generateurs_revJ/` | génération de la géométrie CFD rev J : corps, ouvertures, conditions aux limites, contrôles |
 | `cas_openfoam/` | cas de calcul OpenFOAM *(non suivi : 3 Go)* |
 | `archives/` | campagnes antérieures *(non suivi : 3 Go)* |
 | `resultats/` | dépouillements |
@@ -49,6 +51,34 @@ Le dossier technique complet (66 documents) vit dans le projet Claude
   index des symboles
 - **DOSSIER-CAO-revJ-modele-et-nomenclature** — géométrie, pièces, nomenclature cotée
 - **placard-de-limitations-et-carte-de-premier-vol-revJ** — limitations de vol
+
+## Régénérer la géométrie
+
+Tous les scripts résolvent leurs chemins **relativement à leur propre
+emplacement** : ils tournent depuis n'importe quel répertoire, sans
+configuration. La chaîne part de `geometrie/geomE.py` (forme externe) ; la
+révision J lui applique ses écarts dans `geometrie/CAO_revJ/geomJ.py`
+(aile à z −20, anhédral 6°).
+
+```
+cd geometrie/generateurs_revJ
+python cfdJ.py              # corps CFD + régions  -> geometrie/jet_revJ_CFD/
+python ouverturesJ.py       # disques d'ouverture
+python cl_jsonJ.py          # conditions aux limites
+python verifJ.py <stl>      # étanchéité, disques de patch, connectivité
+python chemin_revJ.py <stl> # les veines d'air sont-elles libres ?
+```
+
+Le dossier de fabrication se régénère de la même façon :
+
+```
+cd geometrie/CAO_revJ
+python cao_dxf.py           # 33 DXF de découpe -> dxf/
+python cao_3d.py            # 14 pièces 3D      -> 3d/
+python nomenclature_cao.py  # nomenclature cotée
+```
+
+Dépendances : `cadquery`, `ezdxf`, `shapely`, `trimesh`, `numpy`, `scipy`.
 
 ## Ce qui n'est pas suivi par git
 

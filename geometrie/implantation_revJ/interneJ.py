@@ -4,8 +4,12 @@
 Referentiel geomE, aile remontee (root z -20, anhedral 6 deg)."""
 import math, sys
 import numpy as np
-sys.path.insert(0, '/home/claude/revE')
-sys.path.insert(0, '/home/claude/revJ/implantation')
+# --- chemins resolus par rapport au depot (voir GIT.md) ---
+import os as _os
+_ICI = _os.path.dirname(_os.path.abspath(__file__))
+_GEO = _os.path.dirname(_ICI)   # dossier geometrie/
+sys.path.insert(0, _GEO)
+sys.path.insert(0, _os.path.join(_GEO, 'implantation_revJ'))
 import geomE as g
 g.Z_ROOT, g.ANH = -20.0, 6.0                       # aile rev J
 g.VENT_FIN = dict(x0=1720.0, c=240.0, h=95.0, y=40.0, cant=35.0)
@@ -339,8 +343,8 @@ for lab in ('selle pleine', 'selle + aile'):
     fuel = M_SEL if lab == 'selle pleine' else M_SEL+M_AIL
     print('   %-13s  masse %5.0f g  T/W %.2f  charge alaire %.1f g/dm2  autonomie %.1f min'
           % (lab, m, T_INST/W, m/87.8, fuel/440.0))
-np.save('/home/claude/revJ/implantation/nuage_revJ.npy', CAS['selle + aile'])
-with open('/home/claude/revJ/implantation/inerties_revJ.txt', 'w') as f:
+np.save(_os.path.join(_GEO, 'implantation_revJ', 'nuage_revJ.npy'), CAS['selle + aile'])
+with open(_os.path.join(_GEO, 'implantation_revJ', 'inerties_revJ.txt'), 'w') as f:
     for lab in CAS:
         m, cg, Ixx, Iyy, Izz, Ixz = res[lab]
         f.write('%s m=%.0f cg=%.1f,%.2f,%.1f Ixx=%.4f Iyy=%.4f Izz=%.4f Ixz=%+.4f\n'

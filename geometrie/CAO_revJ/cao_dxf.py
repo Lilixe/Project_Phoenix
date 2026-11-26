@@ -7,12 +7,17 @@ recapitulative. Toutes les pieces sont a plat et pretes pour laser, CNC ou
 traçage manuel. Repere local : x vers la droite, y vers le haut de la planche.
 """
 import os, math, sys
-sys.path.insert(0, '/home/claude/revJ/cao')
+# --- chemins resolus par rapport au depot (voir GIT.md) ---
+import os as _os
+_ICI = _os.path.dirname(_os.path.abspath(__file__))
+_GEO = _os.path.dirname(_ICI)   # dossier geometrie/
+sys.path.insert(0, _os.path.join(_GEO, 'CAO_revJ'))
 import ezdxf
 from shapely.geometry import Polygon, Point
 import geomJ as G
 
-OUT = '/home/claude/revJ/cao/dxf'
+OUT = _os.path.join(_GEO, 'CAO_revJ', 'dxf')
+_os.makedirs(OUT, exist_ok=True)
 os.makedirs(OUT, exist_ok=True)
 PIECES = []            # (fichier, nom, materiau, ep, L, H, aire_cm2, note)
 

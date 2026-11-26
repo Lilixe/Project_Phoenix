@@ -2,7 +2,11 @@
 # -*- coding: utf-8 -*-
 """Nomenclature de fabrication : les 52 elements avec leurs cotes finales."""
 import sys, math, csv, os
-sys.path.insert(0, '/home/claude/revJ/implantation'); sys.path.insert(0, '/home/claude/revJ/cao')
+# --- chemins resolus par rapport au depot (voir GIT.md) ---
+import os as _os
+_ICI = _os.path.dirname(_os.path.abspath(__file__))
+_GEO = _os.path.dirname(_ICI)   # dossier geometrie/
+sys.path.insert(0, _os.path.join(_GEO, 'implantation_revJ')); sys.path.insert(0, _os.path.join(_GEO, 'CAO_revJ'))
 import nomenclatureJ as N
 import geomJ as G
 
@@ -71,7 +75,8 @@ for it in N.I:
     rows.append([GRP.get(it['g'], it['g']), it['n'], it['m'], d, pos,
                  MAT.get(it['n'], 'composite carbone/mousse')])
 rows.sort(key=lambda r: (r[0], -r[2]))
-OUT = '/home/claude/revJ/cao'
+OUT = _os.path.join(_GEO, 'CAO_revJ')
+_os.makedirs(OUT, exist_ok=True)
 with open(os.path.join(OUT, 'nomenclature_fabrication.csv'), 'w', newline='') as f:
     w = csv.writer(f, delimiter=';')
     w.writerow(['groupe', 'piece', 'masse_g', 'cotes_mm', 'position', 'matiere'])

@@ -3,11 +3,16 @@
 """Modeles 3D de la revision J : enveloppe externe (STEP + STL) et pieces
 imprimables (STL). Unites : millimetres."""
 import os, sys, math
-sys.path.insert(0, '/home/claude/revJ/cao')
+# --- chemins resolus par rapport au depot (voir GIT.md) ---
+import os as _os
+_ICI = _os.path.dirname(_os.path.abspath(__file__))
+_GEO = _os.path.dirname(_ICI)   # dossier geometrie/
+sys.path.insert(0, _os.path.join(_GEO, 'CAO_revJ'))
 import cadquery as cq
 import geomJ as G
 V = cq.Vector
-OUT = '/home/claude/revJ/cao/3d'; os.makedirs(OUT, exist_ok=True)
+OUT = _os.path.join(_GEO, 'CAO_revJ', '3d'); os.makedirs(OUT, exist_ok=True)
+_os.makedirs(OUT, exist_ok=True)
 PIECES = []
 
 def loft(ws, ruled=True):

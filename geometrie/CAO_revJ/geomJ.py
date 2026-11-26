@@ -8,7 +8,11 @@ conduits, le tube de poussee, les longerons et les stations de structure.
 Unites : millimetres, degres.
 """
 import sys, math
-sys.path.insert(0, '/home/claude/revE')
+# --- chemins resolus par rapport au depot (voir GIT.md) ---
+import os as _os
+_ICI = _os.path.dirname(_os.path.abspath(__file__))
+_GEO = _os.path.dirname(_ICI)   # dossier geometrie/
+sys.path.insert(0, _GEO)
 import geomE as _g
 
 # ── ecarts rev J sur la forme externe ──

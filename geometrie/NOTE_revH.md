@@ -82,3 +82,36 @@ sont pas attaquables par l'admission de baie. Le seul levier restant est l'archi
 d'échappement — c'est-à-dire la **tuyère directe**, qui supprime l'entraînement et donc
 l'aspiration. Les écopes y retrouveront un rôle, puisque l'annulaire de culot y devient le
 débouché principal, avec 72 cm² au lieu de 33.
+
+## 5. Contrôles de la géométrie livrée
+
+| | valeur |
+|---|---|
+| triangles | 50 752 |
+| étanche / composantes / régions de vide | oui / 1 / 1 |
+| volume / surface | 62,648 L / 38 434 cm² |
+| `engine_face` x 1375 | 227 facettes planes, 5 280,4 mm², Ø82,0 |
+| `jet_inlet` x 1610 | 227 facettes planes, 2 123,5 mm², Ø52,0 |
+| bouches x 700 | 3 161 mm²/côté, rapport de débit 0,83 |
+| pattes de tube | r 50 → 78,1 mm à 90°, → 84,3 à 210 et 330° |
+
+Nouvelles surfaces de mesure : `fusion_x1210`, `fusion_x1255`, `fusion_x1300`,
+`fusion_x1340` — les quatre plans qui encadrent la fusion, toutes à 5 281 mm², pour lire
+directement la perte de pression totale sur la seule jonction.
+
+Fichiers : `geometrie\jet_revH_CFD\`.
+
+## 6. Ce qu'on attend du calcul, et ce qui l'infirmerait
+
+| grandeur | rev G | attendu rev H | si ce n'est pas le cas |
+|---|---|---|---|
+| p<sub>t</sub> à x 1370 | 0,496 q | **0,72 à 0,78 q** | la fusion n'était pas la cause, ou 75 mm de tranquillisation sont insuffisants |
+| DC60 | 0,492 | **0,25 à 0,32** | idem |
+| giration moyenne / max | 4,5° / 21,2° | 3 à 4° / 15 à 18° | le virage avancé ne suffit pas, il faut rallonger le conduit |
+| air aspiré au culot | 0,026 kg/s | retour vers 0,002 | les écopes n'étaient pas en cause |
+| peau > 60 °C | 23 cm² | retour vers 8 cm² | idem |
+| effort net | −60,2 N | −60 à −62 N | une surprise, dans un sens ou dans l'autre |
+
+L'effort net ne doit **pas** bouger : rien dans cette révision n'attaque l'éjecteur. Le
+seul levier restant sur la poussée et sur les 22 N de la cloison avant est la **tuyère
+directe**, dont la géométrie attend depuis `jet_revF_CFD_directe`.
