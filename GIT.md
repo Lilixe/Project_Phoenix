@@ -31,15 +31,24 @@ de sensible n'est entré dans l'historique — vérifié après le commit.
 .\AJOUTER_GEOMETRIE_LFS.ps1
 ```
 
-**2. Le dépôt distant**
+**2. Pousser vers le dépôt distant**
+
+Le remote est déjà enregistré :
+
+```
+origin  https://github.com/Lilixe/RC_Jet.git
+```
 
 ```powershell
-git remote add origin <URL-DU-DEPOT>
 git push -u origin main
 ```
 
-> Pensez à créer le dépôt distant **en privé** : le dossier contient la
-> conception complète d'un modèle réduit à turbine réelle.
+> Au 26/11, une lecture sans identifiants de ce dépôt renvoie
+> « Repository not found ». Sur GitHub cela signifie **soit qu'il n'existe pas
+> encore, soit qu'il est privé** — la réponse est la même dans les deux cas, pour
+> ne pas révéler l'existence d'un dépôt privé. S'il n'existe pas encore,
+> créez-le **en privé** et sans README ni .gitignore automatiques : le dépôt
+> local en a déjà, et un fichier initial côté GitHub ferait rejeter le push.
 
 ## Règles de travail
 
