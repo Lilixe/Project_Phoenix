@@ -1,0 +1,146 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      snappyHexMeshDict;
+}
+
+// Maillage volumique autour de constant/triSurface/jet.stl (peau de la pièce).
+// Les dimensions viennent de system/geometrie, écrit par main.py.
+#include "geometrie"
+
+castellatedMesh true;
+snap            true;
+addLayers       true;
+
+geometry
+{
+    jet.stl
+    {
+        type  triSurfaceMesh;
+        name  piece;
+        scale 0.001;    // le fichier de CAO est en millimètres
+        regions         // région du fichier -> nom de la frontière dans le maillage
+        {
+            corps { name jet; }   // parois de la pièce, conduits internes compris
+            #include "regionsNoms"   // ouvertures du moteur présentes dans le fichier (écrit par main.py)
+        }
+    }
+    sillage
+    {
+        type box;
+        min  $sillageMin;
+        max  $sillageMax;
+    }
+    proche
+    {
+        type box;
+        min  $procheMin;
+        max  $procheMax;
+    }
+    #include "zoneFine"   // boîte maillée finement, si zone_fine est réglée dans parametres.py (écrit par main.py)
+}
+
+castellatedMeshControls
+{
+    maxLocalCells       30000000;
+    maxGlobalCells      40000000;
+    minRefinementCells  10;
+    #include "transitionNiveaux"   // mailles entre deux niveaux : 3, ou 2 en maillage fin (écrit par main.py)
+    maxLoadUnbalance    0.10;
+
+    features ();
+
+    refinementSurfaces
+    {
+        piece
+        {
+            #include "niveauSurface"   // L/512, L/1024 dans les zones courbes ; L/1024 partout en maillage fin (écrit par main.py)
+            patchInfo { type wall; }
+            regions
+            {
+                #include "regionsNiveaux"   // ouvertures du moteur : frontières ouvertes (écrit par main.py)
+            }
+        }
+    }
+    resolveFeatureAngle 30;
+
+    refinementRegions
+    {
+        sillage
+        {
+            mode   inside;
+            levels ((1e15 4));      // L/64 dans le sillage lointain
+        }
+        proche
+        {
+            mode   inside;
+            levels ((1e15 5));      // L/128 autour de la pièce et dans le sillage proche
+        }
+        piece
+        {
+            mode   distance;
+            levels (($distanceFine 6));   // L/256 tout près de la paroi
+        }
+        #include "zoneFineNiveau"   // L/1024 dans la boîte zone_fine (écrit par main.py)
+    }
+
+    locationInMesh $pointFluide;   // un point dans le fluide, loin de la pièce
+    allowFreeStandingZoneFaces true;
+}
+
+snapControls
+{
+    nSmoothPatch    3;
+    tolerance       2.0;
+    nSolveIter      50;
+    nRelaxIter      5;
+    nFeatureSnapIter 10;
+    implicitFeatureSnap true;
+    explicitFeatureSnap false;
+    multiRegionFeatureSnap false;
+}
+
+addLayersControls
+{
+    relativeSizes   true;
+    layers          { jet { nSurfaceLayers $nCouches; } }   // nombre calculé par main.py
+    expansionRatio  $raisonCouches;
+    finalLayerThickness 0.5;    // dernière couche : moitié de la maille de surface
+    minThickness    0.1;
+    nGrow           0;
+    featureAngle    130;
+    nRelaxIter      5;
+    nSmoothSurfaceNormals 1;
+    nSmoothNormals  3;
+    nSmoothThickness 10;
+    maxFaceThicknessRatio 0.5;
+    maxThicknessToMedialRatio 0.3;
+    minMedialAxisAngle 90;
+    nBufferCellsNoExtrude 0;
+    nLayerIter      50;
+    nRelaxedIter    20;
+    slipFeatureAngle 30;
+}
+
+meshQualityControls
+{
+    maxNonOrtho         65;
+    maxBoundarySkewness 20;
+    maxInternalSkewness 4;
+    maxConcave          80;
+    minVol              1e-13;
+    minTetQuality       1e-15;
+    minArea             -1;
+    minTwist            0.02;
+    minDeterminant      0.001;
+    minFaceWeight       0.05;
+    minVolRatio         0.01;
+    minTriangleTwist    -1;
+    nSmoothScale        4;
+    errorReduction      0.75;
+    relaxed { maxNonOrtho 75; }
+}
+
+mergeTolerance 1e-6;

@@ -1,0 +1,40 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      thermophysicalProperties;
+}
+
+// Viscosité de Sutherland calée sur la viscosité ambiante de parametres.py (system/calcul, écrit par main.py)
+#include "../system/calcul"
+
+// Air gaz parfait ; les gaz brûlés du jet sont traités comme de l'air
+thermoType
+{
+    type            heRhoThermo;
+    mixture         pureMixture;
+    transport       sutherland;
+    thermo          hConst;
+    equationOfState perfectGas;
+    specie          specie;
+    energy          sensibleEnthalpy;
+}
+
+mixture
+{
+    specie
+    {
+        molWeight   28.96;
+    }
+    thermodynamics
+    {
+        Cp          1005;
+        Hf          0;
+    }
+    transport
+    {
+        As          $sutherlandAs;
+        Ts          $sutherlandTs;
+    }
+}

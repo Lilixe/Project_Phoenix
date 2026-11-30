@@ -1,0 +1,49 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    object      omega;
+}
+
+// Turbulence amont : rapport de viscosité nut/nu = 10, calculé dans main.py (system/calcul)
+#include "../system/calcul"
+
+dimensions      [0 0 -1 0 0 0 0];
+
+internalField   uniform $omegaInf;
+
+boundaryField
+{
+    // Plan de symétrie y = 0 : n'existe que pour le calcul d'un demi-avion
+    symetrie
+    {
+        type            symmetryPlane;
+    }
+    "(inlet|outlet|parois)"
+    {
+        type            inletOutlet;
+        inletValue      uniform $omegaInf;
+        value           uniform $omegaInf;
+    }
+    engine_face
+    {
+        type            zeroGradient;
+    }
+    jet_inlet
+    {
+        type            fixedValue;
+        value           uniform $omegaJet;
+    }
+    secondary_air
+    {
+        type            inletOutlet;
+        inletValue      uniform $omegaInf;
+        value           uniform $omegaInf;
+    }
+    jet
+    {
+        type            omegaWallFunction;
+        value           uniform $omegaInf;
+    }
+}

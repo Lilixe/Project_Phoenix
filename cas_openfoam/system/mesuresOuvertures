@@ -1,0 +1,4 @@
+pression_engine_face { type surfaceFieldValue; libs (fieldFunctionObjects); regionType patch; name engine_face; operation areaAverage; fields (p); writeFields false; log false; writeControl timeStep; writeInterval 1; }
+pression_jet_inlet { type surfaceFieldValue; libs (fieldFunctionObjects); regionType patch; name jet_inlet; operation areaAverage; fields (p); writeFields false; log false; writeControl timeStep; writeInterval 1; }
+debit_jet_inlet { type surfaceFieldValue; libs (fieldFunctionObjects); regionType patch; name jet_inlet; operation sum; fields (phi); writeFields false; log false; writeControl timeStep; writeInterval 1; }
+face_compresseur { type surfaces; libs (sampling); surfaceFormat raw; fields (p U rho); writeControl timeStep; writeInterval 10; surfaces { engine_face { type patch; patches (engine_face); interpolate false; } } }

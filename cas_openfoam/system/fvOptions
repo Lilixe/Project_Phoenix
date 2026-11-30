@@ -1,0 +1,29 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      fvOptions;
+}
+
+// Bornes de la température et de la vitesse, calculées dans main.py (system/calcul)
+#include "calcul"
+
+// Garde-fous pour les premières itérations, où l'arrivée brutale du jet chaud peut faire diverger localement
+// la vitesse et la température ; ils n'agissent que sur les cellules qui sortent de ces bornes physiques.
+limiteTemperature
+{
+    type            limitTemperature;
+    active          yes;
+    selectionMode   all;
+    min             $TMin;
+    max             $TMax;
+}
+
+limiteVitesse
+{
+    type            limitVelocity;
+    active          yes;
+    selectionMode   all;
+    max             $UMax;
+}

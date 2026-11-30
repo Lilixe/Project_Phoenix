@@ -1,0 +1,14 @@
+xmin -9.9925;
+xmax 29.9775;
+ymin 0;
+ymax 9.9925;
+zmin -9.9925;
+zmax 9.9925;
+sillageMin (-0.498125 -1.19963 -0.619444);
+sillageMax (3.9985 1.19963 0.864517);
+procheMin (-0.19835 -0.89985 -0.319669);
+procheMax (2.99925 0.89985 0.564742);
+distanceFine 0.019985;
+pointFluide (-4.05545 0.0259805 0.0339745);
+nCouches 3;
+raisonCouches 1.3;

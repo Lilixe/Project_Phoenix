@@ -1,0 +1,43 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    object      p;
+}
+
+// Pression ambiante calculée dans main.py (system/calcul)
+#include "../system/calcul"
+
+dimensions      [1 -1 -2 0 0 0 0];   // pression absolue (Pa)
+
+internalField   uniform $pAmb;
+
+boundaryField
+{
+    // Plan de symétrie y = 0 : n'existe que pour le calcul d'un demi-avion
+    symetrie
+    {
+        type            symmetryPlane;
+    }
+    "(inlet|outlet|parois)"
+    {
+        type            freestreamPressure;
+        freestreamValue uniform $pAmb;
+        value           uniform $pAmb;
+    }
+    "(engine_face|jet_inlet)"
+    {
+        type            zeroGradient;
+    }
+    // Air du compartiment moteur : au repos et à la pression ambiante si l'air est libre,
+    // pression libre si le débit est imposé (debit_secondaire de parametres.py)
+    secondary_air
+    {
+        #include "../system/airSecondaire.p"
+    }
+    jet
+    {
+        type            zeroGradient;
+    }
+}

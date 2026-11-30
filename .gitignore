@@ -32,7 +32,14 @@ discord_webhook.txt
 *.foam
 
 # ───────────── cas de calcul et archives (6 Go) ─────────────
-cas_openfoam/
+# cas OpenFOAM : seuls les reglages sont suivis (system/, constant/ sans maillage, 0/)
+cas_openfoam/*
+!cas_openfoam/system/
+!cas_openfoam/0/
+!cas_openfoam/constant/
+cas_openfoam/constant/polyMesh/
+cas_openfoam/constant/triSurface/
+cas_openfoam/system/*.orig
 archives/
 **/_obsolete/
 **/_V1R_tmp/

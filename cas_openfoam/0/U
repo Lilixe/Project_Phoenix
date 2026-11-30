@@ -1,0 +1,56 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volVectorField;
+    object      U;
+}
+
+// Le vent amont vient de system/calcul, écrit par main.py
+#include "../system/calcul"
+
+dimensions      [0 1 -1 0 0 0 0];
+
+internalField   uniform $Uinf;
+
+boundaryField
+{
+    // Plan de symétrie y = 0 : n'existe que pour le calcul d'un demi-avion
+    symetrie
+    {
+        type            symmetryPlane;
+    }
+    // Frontières du domaine : écoulement libre, entrant ou sortant selon l'incidence
+    "(inlet|outlet|parois)"
+    {
+        type            freestreamVelocity;
+        freestreamValue uniform $Uinf;
+        value           uniform $Uinf;
+    }
+    // Face compresseur : débit massique d'air aspiré par le moteur, qui sort du domaine
+    engine_face
+    {
+        type            flowRateOutletVelocity;
+        massFlowRate    $debitAspire;
+        rhoOutlet       $rhoAir;
+        value           uniform (0 0 0);
+    }
+    // Entrée du jet : débit massique des gaz chauds, vitesse uniforme perpendiculaire à la face
+    jet_inlet
+    {
+        type            flowRateInletVelocity;
+        massFlowRate    $debitJet;
+        rhoInlet        $rhoJet;
+        value           uniform (0 0 0);
+    }
+    // Arrivée d'air secondaire au fond du tube de poussée : air libre, à la vitesse que lui impose
+    // la dépression créée par le jet, ou débit imposé (debit_secondaire de parametres.py)
+    secondary_air
+    {
+        #include "../system/airSecondaire.U"
+    }
+    jet
+    {
+        type            noSlip;
+    }
+}

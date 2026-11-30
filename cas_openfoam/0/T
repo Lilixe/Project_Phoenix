@@ -1,0 +1,53 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    object      T;
+}
+
+// Températures ambiante et du jet, calculées dans main.py (system/calcul)
+#include "../system/calcul"
+
+dimensions      [0 0 0 1 0 0 0];
+
+internalField   uniform $TAmb;
+
+boundaryField
+{
+    // Plan de symétrie y = 0 : n'existe que pour le calcul d'un demi-avion
+    symetrie
+    {
+        type            symmetryPlane;
+    }
+    // Frontières du domaine : air ambiant quand il entre
+    "(inlet|outlet|parois)"
+    {
+        type            inletOutlet;
+        inletValue      uniform $TAmb;
+        value           uniform $TAmb;
+    }
+    // Face compresseur : la température de l'air avalé se lit ici (réingestion éventuelle de gaz chauds)
+    engine_face
+    {
+        type            zeroGradient;
+    }
+    // Entrée du jet : température statique des gaz en sortie de tuyère
+    jet_inlet
+    {
+        type            fixedValue;
+        value           uniform $TJet;
+    }
+    // Air du compartiment moteur, à la température ambiante
+    secondary_air
+    {
+        type            inletOutlet;
+        inletValue      uniform $TAmb;
+        value           uniform $TAmb;
+    }
+    // Parois adiabatiques : elles prennent la température de l'air ou des gaz qui les lèchent
+    jet
+    {
+        type            zeroGradient;
+    }
+}

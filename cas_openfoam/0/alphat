@@ -1,0 +1,32 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    object      alphat;
+}
+
+// Diffusivité thermique turbulente (kg/m/s), calculée par le modèle de turbulence
+dimensions      [1 -1 -1 0 0 0 0];
+
+internalField   uniform 0;
+
+boundaryField
+{
+    // Plan de symétrie y = 0 : n'existe que pour le calcul d'un demi-avion
+    symetrie
+    {
+        type            symmetryPlane;
+    }
+    "(inlet|outlet|parois|engine_face|jet_inlet|secondary_air)"
+    {
+        type            calculated;
+        value           uniform 0;
+    }
+    jet
+    {
+        type            compressible::alphatWallFunction;
+        Prt             0.85;
+        value           uniform 0;
+    }
+}

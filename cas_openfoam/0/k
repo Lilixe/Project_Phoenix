@@ -1,0 +1,49 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    object      k;
+}
+
+// Turbulence amont : intensité de 1 %, calculée dans main.py (system/calcul)
+#include "../system/calcul"
+
+dimensions      [0 2 -2 0 0 0 0];
+
+internalField   uniform $kInf;
+
+boundaryField
+{
+    // Plan de symétrie y = 0 : n'existe que pour le calcul d'un demi-avion
+    symetrie
+    {
+        type            symmetryPlane;
+    }
+    "(inlet|outlet|parois)"
+    {
+        type            inletOutlet;
+        inletValue      uniform $kInf;
+        value           uniform $kInf;
+    }
+    engine_face
+    {
+        type            zeroGradient;
+    }
+    jet_inlet
+    {
+        type            fixedValue;
+        value           uniform $kJet;
+    }
+    secondary_air
+    {
+        type            inletOutlet;
+        inletValue      uniform $kInf;
+        value           uniform $kInf;
+    }
+    jet
+    {
+        type            kqRWallFunction;
+        value           uniform $kInf;
+    }
+}

@@ -1,0 +1,40 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    object      nut;
+}
+
+dimensions      [0 2 -1 0 0 0 0];
+
+internalField   uniform 0;
+
+boundaryField
+{
+    // Plan de symétrie y = 0 : n'existe que pour le calcul d'un demi-avion
+    symetrie
+    {
+        type            symmetryPlane;
+    }
+    "(inlet|outlet|parois)"
+    {
+        type            calculated;
+        value           uniform 0;
+    }
+    "(engine_face|jet_inlet)"
+    {
+        type            calculated;
+        value           uniform 0;
+    }
+    secondary_air
+    {
+        type            calculated;
+        value           uniform 0;
+    }
+    jet
+    {
+        type            nutUSpaldingWallFunction;   // loi de paroi valable pour tout y+
+        value           uniform 0;
+    }
+}

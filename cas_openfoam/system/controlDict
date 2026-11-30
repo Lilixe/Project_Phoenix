@@ -1,0 +1,64 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      controlDict;
+}
+
+// Les valeurs propres au calcul viennent de system/calcul, écrit par main.py
+#include "calcul"
+
+application     rhoSimpleFoam;
+
+startFrom       latestTime;
+startTime       0;
+stopAt          endTime;
+endTime         $iterations;   // itération finale (stationnaire) ; chaque incidence reprend à la suite
+deltaT          1;
+
+writeControl    timeStep;
+writeInterval   $bloc;      // une sauvegarde à la fin de chaque bloc d'itérations
+purgeWrite      2;          // ne garde que les 2 dernières sauvegardes
+writeFormat     binary;
+writePrecision  8;
+timeFormat      general;
+timePrecision   6;
+runTimeModifiable true;
+
+functions
+{
+    // Pression moyenne sur les faces du moteur, pour le contrôle de stabilisation (écrit par main.py)
+    #include "mesuresOuvertures"
+
+    // Efforts et moments sur la pièce, dans le repère de la pièce (N, N·m) :
+    // postProcessing/efforts/<itération de départ>/force.dat et moment.dat
+    efforts
+    {
+        type            forces;
+        libs            (forces);
+        patches         (jet);
+        rho             rho;        // masse volumique locale (kg/m³)
+        pRef            $pAmb;      // pression ambiante retranchée : seul l'écart à l'ambiante pousse sur la pièce
+        CofR            (0 0 0);    // centre de réduction des moments : nez de la pièce
+        writeControl    timeStep;
+        writeInterval   1;
+    }
+
+    // Frottement sur les parois, écrit à chaque sauvegarde : sert à séparer l'extérieur de l'intérieur dans le bilan
+    wallShearStress
+    {
+        type            wallShearStress;
+        libs            (fieldFunctionObjects);
+        patches         (jet);
+        writeControl    writeTime;
+    }
+
+    // y+ sur la pièce (min, max, moyenne) : postProcessing/yPlus/0/yPlus.dat
+    yPlus
+    {
+        type            yPlus;
+        libs            (fieldFunctionObjects);
+        writeControl    writeTime;
+    }
+}
