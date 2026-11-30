@@ -36,7 +36,7 @@ de sensible n'est entré dans l'historique — vérifié après le commit.
 Le remote est déjà enregistré :
 
 ```
-origin  https://github.com/Lilixe/RC_Jet.git
+origin  https://github.com/Lilixe/Project_Phoenix.git
 ```
 
 ```powershell

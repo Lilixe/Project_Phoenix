@@ -1,4 +1,4 @@
-# RC_Jet — design of a 1/7-scale single-engine RC jet fighter, with CFD
+# Project Phoenix — design of a 1/7-scale single-engine RC jet fighter, with CFD
 
 *Self-taught learning project.* The goal: take one airframe all the way from an
 external shape to a buildable design, with every number backed by a calculation.
