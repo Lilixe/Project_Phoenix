@@ -8,7 +8,7 @@ external shape to a buildable design, with every number backed by a calculation.
 ## Summary
 
 The aircraft is a miniature delta-wing fighter powered by a real micro-turbine
-(KingTech K-142G4, 140 N). Over seven design revisions (D → J), the shape was
+(KingTech K-142G4, 140 N). Over six design revisions (D to I) and the final Phoenix, the shape was
 iterated with RANS simulations in OpenFOAM, then the design was closed on every
 discipline that decides whether it can actually fly:
 
@@ -58,7 +58,18 @@ Re ≈ 6.8 × 10⁶ based on fuselage length.
 
 ## Documentation
 
-The design notes, code comments and file names are **in French**.
+**Start here** — the project synthesis gathers every settled figure, discipline by
+discipline; the annex defines the vocabulary, formulas, units and conventions it uses.
+
+| | English | Français |
+|---|---|---|
+| Project synthesis | [PROJECT-SYNTHESIS-Phoenix-EN.pdf](docs/PROJECT-SYNTHESIS-Phoenix-EN.pdf) | [SYNTHESE-PROJET-Phoenix.pdf](docs/SYNTHESE-PROJET-Phoenix.pdf) |
+| Annex — glossary, formulas, conventions | [ANNEX-glossary-formulas-conventions-EN.pdf](docs/ANNEX-glossary-formulas-conventions-EN.pdf) | [ANNEXE-lexique-formules-conventions.pdf](docs/ANNEXE-lexique-formules-conventions.pdf) |
+
+Their Markdown sources and the rendering script are in [`documents_Phoenix/source/`](documents_Phoenix/source/).
+Note: the documents keep the French notation for coefficients, Cz (lift) and Cx (drag).
+
+The working notes below, the code comments and the file names are **in French**.
 
 - [`geometrie/NOTE_Phoenix.md`](geometrie/NOTE_Phoenix.md) — Phoenix: what changed and why, design checks
 - [`geometrie/NOTE_PhoenixE.md`](geometrie/NOTE_PhoenixE.md) — elevon deflection case
