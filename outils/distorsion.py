@@ -2,7 +2,7 @@
 
 Les relevés viennent de la fonction face_compresseur de controlDict (écrite par main.py) : p, U et rho sur les faces
 d'engine_face toutes les RELEVE itérations, dans postProcessing/face_compresseur/<itération>/<champ>_engine_face.raw.
-L'écoulement de l'entrée d'air peut osciller d'une itération à l'autre (104 m/s, rev J : ±200 Pa sur la pression de
+L'écoulement de l'entrée d'air peut osciller d'une itération à l'autre (104 m/s, Phoenix : ±200 Pa sur la pression de
 face) ; un DC60 pris sur le seul dernier champ n'est alors qu'un instantané.
 """
 

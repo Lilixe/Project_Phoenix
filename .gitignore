@@ -49,13 +49,13 @@ archives/
 resultats/incidence_*/visualisation.html
 outils/ParaViewGlance.html
 *.log
-!placard_revJ/*.log
+!placard_Phoenix/*.log
 
-# ───────────── exception : geometrie de reference rev J, suivie en Git LFS ─────────────
-!geometrie/CAO_revJ/reference/revJ_geometrie_complete.stl
-!geometrie/CAO_revJ/reference/revJ_geometrie_complete_STEP.zip
+# ───────────── exception : geometrie de reference Phoenix, suivie en Git LFS ─────────────
+!geometrie/CAO_Phoenix/reference/Phoenix_geometrie_complete.stl
+!geometrie/CAO_Phoenix/reference/Phoenix_geometrie_complete_STEP.zip
 
-# PDF du dossier documentaire : regenerables depuis documents_revJ/source/
-# (python documents_revJ/source/rendre.py ...), donc pas suivis comme binaires
-documents_revJ/*.pdf
-documents_revJ/source/*.html
+# PDF du dossier documentaire : regenerables depuis documents_Phoenix/source/
+# (python documents_Phoenix/source/rendre.py ...), donc pas suivis comme binaires
+documents_Phoenix/*.pdf
+documents_Phoenix/source/*.html

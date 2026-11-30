@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>Placard</title>
+<style>
+  @page { size: A4; margin: 11mm 11mm 9mm 11mm; }
+  * { box-sizing: border-box; }
+  html,body { margin:0; padding:0; }
+  body { font-family: Inter, "DejaVu Sans", sans-serif; font-size: 7.6pt; color:#15181c;
+         line-height:1.34; -webkit-font-smoothing:antialiased; }
+  .page { page-break-after: always; }
+  .page:last-child { page-break-after: auto; }
+  h1 { font-size: 15pt; margin:0 0 1mm; letter-spacing:-.015em; font-weight:800; }
+  .sub { font-size:7.2pt; color:#5a626d; margin:0 0 3.5mm; padding-bottom:2mm;
+         border-bottom:1.6pt solid #15181c; display:flex; justify-content:space-between; }
+  h2 { font-size:7.6pt; text-transform:uppercase; letter-spacing:.09em; font-weight:800;
+       margin:4mm 0 1.6mm; color:#15181c; }
+  h2:first-of-type { margin-top:0; }
+  table { width:100%; border-collapse:collapse; font-variant-numeric: tabular-nums; }
+  th { font-size:6.5pt; text-transform:uppercase; letter-spacing:.05em; color:#5a626d;
+       text-align:right; font-weight:700; padding:0 1.6mm 1mm; border-bottom:.6pt solid #b8bec7; }
+  th:first-child, td:first-child { text-align:left; }
+  td { padding:1.05mm 1.6mm; border-bottom:.4pt solid #e2e6ea; text-align:right; }
+  tr:last-child td { border-bottom:none; }
+  .hi td { background:#fdf4e3; font-weight:700; }
+  .limits { border:1.4pt solid #15181c; padding:2.6mm 3mm 2.2mm; margin:1mm 0 0; }
+  .limits ol { margin:0; padding-left:5.5mm; }
+  .limits li { margin:0 0 1.5mm; }
+  .limits li:last-child { margin-bottom:0; }
+  .limits b { font-weight:800; }
+  .why { color:#5a626d; }
+  .cols { display:flex; gap:6mm; }
+  .cols > div { flex:1; min-width:0; }
+  .note { font-size:6.8pt; color:#5a626d; margin:1.4mm 0 0; }
+  .phase { border-left:2pt solid #15181c; padding:0 0 0 3mm; margin:0 0 3.2mm; }
+  .phase h3 { font-size:8.2pt; margin:0 0 1mm; font-weight:800; }
+  .phase h3 span { font-weight:600; color:#5a626d; font-size:7pt; }
+  .phase ul { margin:0; padding-left:4.2mm; }
+  .phase li { margin:0 0 .8mm; }
+  .stop { background:#fbeaea; border-left:2pt solid #a8232b; padding:1.4mm 2.4mm;
+          margin:1.4mm 0 0; font-size:7.2pt; }
+  .stop b { color:#a8232b; font-weight:800; }
+  footer { margin-top:4mm; padding-top:1.8mm; border-top:.6pt solid #b8bec7;
+           font-size:6.4pt; color:#777f8a; }
+  .kv { font-size:7.4pt; }
+  .kv div { display:flex; justify-content:space-between; border-bottom:.4pt solid #e2e6ea;
+            padding:1.05mm 0; }
+  .kv div:last-child { border-bottom:none; }
+  .kv b { font-weight:700; }
+</style></head><body>
+
+<div class="page">
+<h1>Placard de limitations</h1>
+<div class="sub"><span>Chasseur monoréacteur 1/7 &middot; Phoenix &middot; KingTech K-142G4 &middot; 2,00 m &middot; 1,40 m d'envergure &middot; 87,8 dm²</span><span>11/11/2026</span></div>
+
+<h2>Masses, centrage et vitesses</h2>
+<table>
+<tr><th>Configuration</th><th>Masse</th><th>CG</th><th>Marge</th><th>V<sub>s</sub></th><th>1,4 V<sub>s</sub></th><th>n limite</th><th>T/W</th><th>Autonomie</th></tr>
+<tr class="hi"><td>Selle pleine, cellules vides</td><td>9 907 g</td><td>1 257</td><td>6,9 %</td><td>56 km/h</td><td>80 km/h</td><td>10,3 g</td><td>1,15</td><td>3,1 min</td></tr>
+<tr><td>Cellules à 50 %</td><td>11 564 g</td><td>1 241</td><td>9,1 %</td><td>62 km/h</td><td>88 km/h</td><td>8,8 g</td><td>0,99</td><td>6,8 min</td></tr>
+<tr><td>Cellules pleines</td><td>13 220 g</td><td>1 229</td><td>10,8 %</td><td>68 km/h</td><td>96 km/h</td><td>7,7 g</td><td>0,86</td><td>10,6 min</td></tr>
+</table>
+<p class="note">CG mesuré depuis la pointe avant. Foyer 1 306,6 mm, corde de référence 719,6 mm. <b>Plage admissible 1 220 à 1 270 mm ; jamais au-delà de 1 270,6 mm</b>, où la marge tombe au plancher de 5 %. Le CG recule de 28 mm au fur et à mesure que les cellules se vident : <b>la marge minimale est en fin de vol.</b></p>
+
+<h2>Limites à ne pas franchir</h2>
+<div class="limits"><ol>
+<li><b>Incidence 18° maximum.</b> <span class="why">Au-delà, le foyer local tombe à 1 218 mm (cabrage) et le DC60 d'entrée saute à 0,383.</span></li>
+<li><b>Charge limite 1 000 N</b> — 10,3 g cellules vides, 8,8 g à moitié, 7,7 g pleines. <span class="why">Ultime 2 250 N.</span></li>
+<li><b>Approche à 1,4 V<sub>s</sub> minimum : 80 / 88 / 96 km/h.</b> <span class="why">En dessous, l'amortissement du roulis hollandais passe sous 0,08 ; C<sub>nβ</sub> s'effondre de 33 % entre 3° et 14° d'incidence.</span></li>
+<li><b>Gyro de lacet obligatoire</b>, gain ≈ 6° de gouvernail par rad/s. <span class="why">Sans lui, ζ = 0,078 cellules pleines à 1,3 V<sub>s</sub>. Il protège aussi le pied de dérive en piqué.</span></li>
+<li><b>Pas d'atterrissage cellules pleines.</b> <span class="why">421 N par jambe principale à 2,5 m/s de taux de chute, contre 312 N cellules vides.</span></li>
+<li><b>Pas de plein gaz tenu au-delà de 90 m/s (325 km/h).</b> <span class="why">La distorsion d'entrée atteint DC60 0,24 avec une face instationnaire, à la puissance où la marge de pompage est minimale.</span></li>
+<li><b>Manette réduite en piqué prolongé.</b> <span class="why">Trois raisons indépendantes : pied de dérive 122 N·m contre 61 dimensionnants, servos d'elevon 42 kg·cm contre 40 disponibles, distorsion DC60 0,28.</span></li>
+<li><b>Ne pas explorer le décrochage lent.</b> <span class="why">C<sub>nβ</sub> n'est pas mesuré au-delà de 14° : le comportement en lacet au décrochage est inconnu.</span></li>
+</ol></div>
+
+<div class="cols" style="margin-top:4mm">
+<div>
+<h2>Vitesses</h2>
+<div class="kv">
+<div><span>V max en palier, α 0°</span><b>105 m/s &middot; 377 km/h</b></div>
+<div><span>Excédent de poussée à V max</span><b>+1,9 N</b></div>
+<div><span>Piqué vertical plein gaz</span><b>147 m/s &middot; 528 km/h</b></div>
+<div><span>Piqué vertical mi-gaz</span><b>128 m/s &middot; 462 km/h</b></div>
+<div><span>Piqué vertical au ralenti</span><b>114 m/s &middot; 410 km/h</b></div>
+<div><span>Décrochage équilibré</span><b>56 à 68 km/h</b></div>
+</div>
+<p class="note">Il n'y a presque pas d'excédent de poussée à V max : l'avion n'y reste que si on l'y tient.</p>
+</div>
+<div>
+<h2>Virage soutenu, traînée de trim comprise</h2>
+<table>
+<tr><th>Configuration</th><th>108 km/h</th><th>130 km/h</th><th>180 km/h</th></tr>
+<tr class="hi"><td>Cellules vides</td><td>3,20 g / 30 m</td><td>4,01 g / 34 m</td><td>6,15 g / 42 m</td></tr>
+<tr><td>Cellules à 50 %</td><td>2,57 g / 39 m</td><td>3,23 g / 43 m</td><td>4,94 g / 53 m</td></tr>
+<tr><td>Cellules pleines</td><td>2,15 g / 48 m</td><td>2,70 g / 53 m</td><td>4,13 g / 64 m</td></tr>
+</table>
+<p class="note">Les 34 m sont une performance de <b>fin de vol</b>. Pleins faits, l'avion tourne en 53 m. La séquence de voltige se place donc en fin de vol.</p>
+</div>
+</div>
+
+<h2>Réglages et montage</h2>
+<div class="cols"><div><div class="kv">
+<div><span>Jeu d'elevon, mesuré au bord de fuite</span><b>&lt; 0,5° total</b></div>
+<div><span><i>Dual rate</i> d'elevon armé au-delà de</span><b>70 m/s &middot; 252 km/h</b></div>
+<div><span>Elevon d'équilibre attendu en croisière</span><b>2 à 4°</b></div>
+<div><span>Elevon d'équilibre à 18° d'incidence</span><b>6,5° à 9,5°</b></div>
+</div></div><div><div class="kv">
+<div><span>Courses de roulis aux premiers vols</span><b>60 % + expo 30 %</b></div>
+<div><span>Constante de temps en roulis</span><b>0,07 à 0,17 s</b></div>
+<div><span>Ordre d'alimentation</span><b>cellules → selle → UAT → moteur</b></div>
+<div><span>Lèvre de tuyère</span><b>648 °C sur 3 cm²</b></div>
+</div></div></div>
+<p class="note"><b>Les servos se choisissent sur leur raideur autant que sur leur couple.</b> Un 40 kg·cm mou perd 23 % de l'autorité d'elevon à 104 m/s par compliance du circuit ; un servo à 4 N·m/° n'en perd que 7 %.</p>
+
+<footer>Chiffres issus de la campagne CFD OpenFOAM du Phoenix (0 à 21° d'incidence, β 8° à 3/8/14°, 25 / 50 / 104 m/s) et des calculs d'implantation, de charges, de modes dynamiques et de flottement menés du 6 au 11 novembre 2026. Configuration : tuyère directe Ø52 → Ø53, aile à 6° d'anhédral, drapage mixte, garnissage thermique de baie arrière.</footer>
+</div>
+
+<div class="page">
+<h1>Carte de premier vol</h1>
+<div class="sub"><span>À dérouler dans cet ordre. Chaque phase a son critère d'arrêt.</span><span>Phoenix</span></div>
+
+<div class="phase"><h3>0 &middot; Avant mise en route <span>— au sol, avion complet</span></h3><ul>
+<li>CG vérifié à <b>1 257 ± 3 mm</b> depuis la pointe, selle pleine et cellules vides. C'est la configuration des premiers vols.</li>
+<li>Jeu d'elevon sous 0,5° au bord de fuite, sur les quatre voies. C'est le seul mécanisme de flottement réellement ouvert sur cette machine.</li>
+<li>Gyro de lacet actif, sens vérifié à la main, gain au plus bas de sa plage utile.</li>
+<li><i>Dual rate</i> armé. Débattements de roulis à 60 %, exponentiel 30 %.</li>
+<li>Garnissage réfléchissant de baie arrière en place, anneau d'inox de lèvre posé.</li>
+</ul></div>
+
+<div class="phase"><h3>1 &middot; Point fixe et roulage</h3><ul>
+<li>La ventilation de baie est entraînée par le jet, pas par le vent : elle débite <b>0,127 kg/s dès le point fixe</b>. C'est vérifié au calcul, et c'est ce qui rend le roulage sûr.</li>
+<li>Après deux minutes de point fixe, vérifier au toucher que la peau reste froide partout. Seule la lèvre de tuyère doit être chaude, sur 3 cm².</li>
+<li>Personne derrière l'avion, rien d'inflammable à moins de deux mètres : <b>648 °C au culot</b>.</li>
+<li>Débattement des six voies, puis roulage lent pour le train et la direction.</li>
+</ul></div>
+
+<div class="phase"><h3>2 &middot; Premier vol <span>— selle seule, 3,1 minutes, circuit court</span></h3><ul>
+<li>Décollage selle pleine, cellules vides : c'est l'état le plus léger, le plus manœuvrant et celui dont la marge statique est la plus faible (6,9 %).</li>
+<li>Palier à 130 km/h, trimmer. <b>L'elevon d'équilibre doit se stabiliser entre 2 et 4°.</b></li>
+<li>Deux virages à 2 g, puis un à 3 g. Le domaine permet 4 g soutenus à cette vitesse.</li>
+<li>Approche à <b>80 km/h, pas moins</b>, posé, roulage.</li>
+</ul>
+<div class="stop"><b>Arrêt immédiat si :</b> besoin de trim supérieur à 6°, battement d'aile, vibration à fréquence fixe, ou irrégularité moteur.</div></div>
+
+<div class="phase"><h3>3 &middot; Deuxième vol <span>— cellules à 50 %</span></h3><ul>
+<li>Vérifier le déplacement du CG en vol : <b>l'elevon de trim doit diminuer d'environ 1,5°</b> quand on passe de cellules vides à cellules à moitié, le CG avançant de 16 mm.</li>
+<li>Monter progressivement à 3 g. Dans cet état le soutenu plafonne à <b>3,2 g à 130 km/h</b> : au-delà, l'avion décélère.</li>
+<li>Approche à <b>88 km/h</b>.</li>
+</ul></div>
+
+<div class="phase"><h3>4 &middot; Troisième vol <span>— ouverture du domaine en incidence</span></h3><ul>
+<li>Décélération en palier, cellules vides, jusqu'à <b>80 km/h et pas en dessous</b>. Observer le balancement d'aile.</li>
+<li>Le roulis hollandais est attendu avec |φ/β| ≈ 1,0 à cette vitesse, amorti de moitié en 1,2 s. S'il gêne, monter le gain du gyro de lacet avant d'aller plus loin.</li>
+<li>Ne pas chercher le décrochage : le comportement en lacet au-delà de 14° d'incidence n'est pas calculé.</li>
+</ul>
+<div class="stop"><b>Arrêt immédiat si :</b> le balancement ne s'amortit pas de lui-même, ou si l'avion part en lacet.</div></div>
+
+<div class="phase"><h3>5 &middot; Quatrième vol <span>— ouverture du domaine en vitesse</span></h3><ul>
+<li>Passage en palier plein gaz, <b>quelques secondes seulement</b>. Ne pas tenir au-delà de <b>90 m/s, soit 325 km/h</b>.</li>
+<li><b>Pas de piqué plein gaz.</b> Réduire la manette avant tout piqué prolongé.</li>
+<li>Noter toute irrégularité moteur au point rapide : la face compresseur est instationnaire à 104 m/s (DC60 0,24 ± 0,03).</li>
+</ul></div>
+
+<div class="phase"><h3>6 &middot; Cellules pleines <span>— en dernier, pas avant</span></h3><ul>
+<li>13,2 kg, T/W 0,86, décrochage à 68 km/h : c'est le décollage le plus long et le virage le plus large (2,7 g à 130 km/h).</li>
+<li>Approche à <b>96 km/h</b> si un retour immédiat s'imposait.</li>
+<li><b>Brûler les cellules avant d'atterrir.</b> Elles se vident en 7,5 minutes et l'atterrissage normal se fait cellules vides.</li>
+</ul></div>
+
+<footer>Les critères d'arrêt ne sont pas des précautions de principe : chacun correspond à un mécanisme identifié au calcul — compliance du circuit d'elevon, effondrement de C<sub>nβ</sub> à forte incidence, distorsion d'entrée par débordement de bouche, charge de pied de dérive en piqué.</footer>
+</div>
+</body></html>

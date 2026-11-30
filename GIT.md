@@ -6,7 +6,7 @@ Dépôt initialisé le 26/11/2026 à la racine `RC_CFD`. Branche **`main`**.
 ## Ce qui est suivi
 
 Scripts de géométrie, d'implantation, de charges, de modes et de flottement ;
-dossier CAO rev J (33 DXF, 14 pièces 3D, nomenclature) ; notes de révision et
+dossier CAO Phoenix (33 DXF, 14 pièces 3D, nomenclature) ; notes de révision et
 dépouillements ; post-traitement OpenFOAM et scripts de série.
 
 ## Ce qui ne l'est pas, et pourquoi
@@ -57,10 +57,10 @@ git push -u origin main
 - Les deux fichiers de secrets restent sur disque et hors du dépôt. Si un jour
   ils y entrent par accident, **changer le jeton Discord** — le retirer de
   l'historique ne suffit pas.
-- Après toute régénération de la CAO, `geometrie/CAO_revJ/` est entièrement
+- Après toute régénération de la CAO, `geometrie/CAO_Phoenix/` est entièrement
   reconstructible : `python cao_dxf.py`, puis `cao_3d.py`, puis
-  `nomenclature_cao.py` — `geomJ.py` est un module, il ne se lance pas seul.
-- Ne jamais valider un commit qui touche `geometrie/CAO_revJ/reference/` depuis
+  `nomenclature_cao.py` — `geomPhoenix.py` est un module, il ne se lance pas seul.
+- Ne jamais valider un commit qui touche `geometrie/CAO_Phoenix/reference/` depuis
   une machine **sans git-lfs installé** : le filtre de nettoyage ne tournerait
   pas et les 21 Mo de maillage entreraient en clair dans l'historique. Sur une
   telle machine les deux fichiers apparaissent en permanence comme modifiés ;

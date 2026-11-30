@@ -54,11 +54,11 @@ CAMPAGNES = {
         variable="stl_cfd",
         valeurs=["geometrie/jet_revD_CFD_ouies_V1R/jet_revD_CFD_regions_ouies_V1R.stl"],
     ),
-    # Premier aperçu de la rev J en incidence, moteur K-142G4 (réglages de serie_revH.ps1), 50 m/s : chaque
+    # Premier aperçu du Phoenix en incidence, moteur K-142G4 (réglages de serie_revH.ps1), 50 m/s : chaque
     # incidence repart des champs de la précédente, au plus 1000 itérations (3500 à 0°). Tuyère directe, écopes de
     # 14 mm sur les ouïes : zone fine de la rev G (écopes de 26 mm), qui les contient
-    "revJ": dict(
-        communs=dict(stl_cfd="geometrie/jet_revJ_CFD/jet_revJ_CFD_regions_directe_marque.stl",
+    "Phoenix": dict(
+        communs=dict(stl_cfd="geometrie/jet_Phoenix_CFD/jet_Phoenix_CFD_regions_directe_marque.stl",
                      zone_fine=[[1300, -115, -125], [1680, 115, 118]], demi_avion=True, derapage=0, maillage_fin=False,
                      U=50.0, debit_secondaire=None, debit_air=0.322, debit_jet=0.3293, vitesse_jet=416.4, T_jet=750,
                      iterations_pilote=1000, portance_suivie=True),

@@ -100,7 +100,7 @@ poussee = debit_jet * vitesse_jet_calcul                         # poussée brut
 
 # Le jet entre en pression et température totales imposées, et non plus à débit imposé : à débit imposé, la pression
 # de la colonne de gaz du tube de poussée n'était ancrée nulle part et battait d'une borne pMin/pMax à l'autre
-# (campagne rev J, tuyère directe). La température totale est celle du solveur (cp de constant/thermophysicalProperties),
+# (campagne Phoenix, tuyère directe). La température totale est celle du solveur (cp de constant/thermophysicalProperties),
 # qui redonne la température statique du jet à sa vitesse ; la pression totale est celle qui fait passer debit_jet
 # pour la pression statique trouvée sur la face, recalée après chaque bloc d'itérations (caler_jet).
 CP_SOLVEUR = 1005.0                                              # J/kg/K, comme constant/thermophysicalProperties

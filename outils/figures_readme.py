@@ -1,11 +1,11 @@
-"""Figures du README (docs/img/) : pression sur la peau, coupe de symétrie, polaire rev J.
+"""Figures du README (docs/img/) : pression sur la peau, coupe de symétrie, polaire Phoenix.
 
     python outils/figures_readme.py            # les trois figures
     python outils/figures_readme.py --polaire  # la polaire seule (pas besoin du cas OpenFOAM)
 
-Les deux vues de pression lisent le dernier temps de cas_openfoam/ (cas de référence rev J,
+Les deux vues de pression lisent le dernier temps de cas_openfoam/ (cas de référence Phoenix,
 50 m/s, alpha 0, dérapage 0) : seules les frontières sont chargées, pas le maillage volumique.
-La polaire lit resultats/polaire_revJ_50ms.csv.
+La polaire lit resultats/polaire_Phoenix_50ms.csv.
 """
 
 import pathlib  # chemins
@@ -39,7 +39,7 @@ def style_axes(ax):
 
 
 def polaire():
-    d = np.genfromtxt(PROJET / "resultats" / "polaire_revJ_50ms.csv", delimiter=";", names=True, skip_header=2)
+    d = np.genfromtxt(PROJET / "resultats" / "polaire_Phoenix_50ms.csv", delimiter=";", names=True, skip_header=2)
     fig, axes = plt.subplots(1, 3, figsize=(12, 3.8), dpi=150)
     trace = dict(color=SERIE, linewidth=2, marker="o", markersize=6,
                  markeredgecolor="white", markeredgewidth=1.5)
@@ -56,10 +56,10 @@ def polaire():
     i = int(np.argmax(d["finesse"]))
     axes[2].annotate(f"max {d['finesse'][i]:.1f} at α = {d['alpha'][i]:.0f}°", (d["alpha"][i], d["finesse"][i]),
                      xytext=(8, -4), textcoords="offset points", color=ENCRE, fontsize=9)
-    fig.suptitle("Rev J — RANS k-ω SST, 50 m/s, sideslip 0°, engine running  "
+    fig.suptitle("Phoenix — RANS k-ω SST, 50 m/s, sideslip 0°, engine running  "
                  "(S = 0.878 m², external skin forces)", x=0.01, ha="left", color=ENCRE, fontsize=10)
     fig.tight_layout()
-    fig.savefig(SORTIE / "revJ_polar.png", facecolor="white")
+    fig.savefig(SORTIE / "Phoenix_polar.png", facecolor="white")
     plt.close(fig)
 
 
@@ -101,9 +101,9 @@ def pression_peau(peau):
         ax.set_axis_off()
         ax.set_title(titre, loc="left", color=ENCRE_2, fontsize=10)
     barre(fig, [0.9, 0.15, 0.015, 0.6])
-    fig.suptitle("Rev J — surface pressure coefficient Cp, 50 m/s, α = 0°, engine running",
+    fig.suptitle("Phoenix — surface pressure coefficient Cp, 50 m/s, α = 0°, engine running",
                  x=0.01, ha="left", color=ENCRE, fontsize=11)
-    fig.savefig(SORTIE / "revJ_cp_surface.png", facecolor="white")
+    fig.savefig(SORTIE / "Phoenix_cp_surface.png", facecolor="white")
     plt.close(fig)
 
 
@@ -124,9 +124,9 @@ def pression_symetrie(peau, sym):
     ax.imshow(img)
     ax.set_axis_off()
     barre(fig, [0.925, 0.12, 0.012, 0.7])
-    fig.suptitle("Rev J — Cp on the symmetry plane: intake, internal duct and engine exhaust, 50 m/s, α = 0°",
+    fig.suptitle("Phoenix — Cp on the symmetry plane: intake, internal duct and engine exhaust, 50 m/s, α = 0°",
                  x=0.01, ha="left", color=ENCRE, fontsize=11)
-    fig.savefig(SORTIE / "revJ_cp_symmetry.png", facecolor="white")
+    fig.savefig(SORTIE / "Phoenix_cp_symmetry.png", facecolor="white")
     plt.close(fig)
 
 

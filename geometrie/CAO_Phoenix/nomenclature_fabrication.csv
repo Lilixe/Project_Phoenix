@@ -1,0 +1,52 @@
+groupe;piece;masse_g;cotes_mm;position;matiere
+admission;conduit caret droit;85;longueur dévelop. 579;x 640-1210;PA12 ou PETG-CF imprimé, paroi 1,5 mm
+admission;conduit caret gauche;85;longueur dévelop. 579;x 640-1210;PA12 ou PETG-CF imprimé, paroi 1,5 mm
+admission;fut O82 + fusion;75;longueur dévelop. 165;x 1210-1375;PA12 ou PETG-CF imprimé, paroi 1,5 mm
+avionique;LiFe 2S 2200 x2;280;70 x 46 x 50;x 260-330, y +0, z -20;composite carbone/mousse
+avionique;LiPo 3S ECU;160;70 x 44 x 46;x 340-410, y +0, z -22;composite carbone/mousse
+avionique;faisceau avant;90;660 x 14 x 14;x 340-1000, y -52, z +26;composite carbone/mousse
+avionique;faisceau arriere;90;400 x 14 x 14;x 1000-1400, y -74, z -40;composite carbone/mousse
+avionique;Central Box 210;85;100 x 60 x 34;x 600-700, y +0, z +4;composite carbone/mousse
+avionique;ControlBox;40;70 x 50 x 28;x 720-790, y +0, z +8;composite carbone/mousse
+avionique;SR2 + R10 REX;35;60 x 46 x 26;x 520-580, y +0, z +22;composite carbone/mousse
+carburant;reservoir-selle;240;x 1148-1362, plafond z -40;1,67 L utiles;vessie kérosène + berceau imprimé
+carburant;cellules de BA d'aile;170;y 118 a 340, BA -> longeron;4,09 L utiles, 2 vessies par panneau;vessies kérosène, 2 par panneau
+carburant;UAT dorsal;60;95 x 70 x 34;x 1265-1360, y +0, z +68;— (acheté)
+carburant;raccords aile D;30;L 20, O18;x 1145-1165, axe y +115 z -18;composite carbone/mousse
+carburant;raccords aile G;30;L 20, O18;x 1145-1165, axe y -115 z -18;composite carbone/mousse
+carburant;ligne alim. moteur;25;L 100, O10;x 1320-1420, axe y +48 z -30;composite carbone/mousse
+carburant;ligne retour / purge;15;L 120, O8;x 1180-1300, axe y -48 z -70;composite carbone/mousse
+carburant;ligne UAT - selle;12;L 60, O8;x 1280-1340, axe y +34 z +44;composite carbone/mousse
+propulsion;turbine K-142G4;1300;L 235, O92;x 1375-1610, axe y +0 z +0;—  (KingTech, acheté)
+propulsion;ecran ceramique;150;L 250, O104;x 1370-1620, axe y +0 z +0;céramique souple + peau inox
+propulsion;tuyere directe;150;L 390, O58 -> O59;x 1610-2000;inox 321 ou titane 0,5 mm
+propulsion;pompe + vannes;110;65 x 56 x 36;x 1185-1250, y +0, z -68;— (acheté)
+propulsion;boitier ECU;90;70 x 56 x 40;x 430-500, y +0, z -6;— (acheté)
+propulsion;filtre carburant;70;60 x 40 x 32;x 1290-1350, y +0, z -70;— (acheté)
+propulsion;pattes de tube x3;45;14 x 176 x 176;x 1650-1664, y +0, z +0;inox 304 1,5 mm
+servos;servo elevon int. D;60;60 x 46 x 26;x 1540-1600, y +170, z +3;composite carbone/mousse
+servos;servo elevon int. G;60;60 x 46 x 26;x 1540-1600, y -170, z +3;composite carbone/mousse
+servos;servo elevon ext. D;60;60 x 46 x 24;x 1620-1680, y +400, z -3;composite carbone/mousse
+servos;servo elevon ext. G;60;60 x 46 x 24;x 1620-1680, y -400, z -3;composite carbone/mousse
+servos;servo de gouvernail D;60;60 x 34 x 40;x 1500-1560, y +84, z +34;composite carbone/mousse
+servos;servo de gouvernail G;60;60 x 34 x 40;x 1500-1560, y -84, z +34;composite carbone/mousse
+structure;longeron avant;140;L 786, h 75->19, larg. 26;y 110 a 700, x 1150 a 1666 (par panneau);âme carbone/mousse 26 mm, semelles UD 15 mm²
+structure;cadre-anneau F5;130;8 x 200 x 180;x 1583-1591, y +0, z -20;CTP 8 mm + semelles carbone UD
+structure;pare-feu;95;8 x 230 x 210;x 1364-1372, y +0, z -5;CTP 8 mm + inox 0,3 mm côté feu
+structure;longeron arriere;90;L 582, h 36->10, larg. 20;y 130 a 686, x 1600 a 1763 (par panneau);âme carbone/mousse 20 mm, semelles UD 7,5 mm²
+structure;poutre de derive D;70;320 x 14 x 134;x 1480-1800, y +90, z +22;carbone/mousse 14 mm
+structure;poutre de derive G;70;320 x 14 x 134;x 1480-1800, y -90, z +22;carbone/mousse 14 mm
+structure;pont superieur;62;214 x 220 x 10;x 1150-1364, y +0, z +50;carbone/mousse 10 mm
+structure;pont inferieur;62;214 x 220 x 10;x 1150-1364, y +0, z -52;carbone/mousse 10 mm
+structure;F6;55;8 x 190 x 180;x 1756-1764, y +0, z +0;CTP 8 mm + semelles carbone UD
+structure;ame laterale D;43;214 x 10 x 102;x 1150-1364, y +102, z -1;carbone/mousse 10 mm
+structure;ame laterale G;43;214 x 10 x 102;x 1150-1364, y -102, z -1;carbone/mousse 10 mm
+structure;cadre F3;38;8 x 230 x 210;x 1136-1144, y +0, z -5;CTP aviation 8 mm
+structure;cadre F2;34;8 x 220 x 200;x 700-708, y +0, z -10;CTP aviation 8 mm
+structure;cadre F1;28;8 x 150 x 120;x 330-338, y +0, z -30;CTP aviation 8 mm
+structure;ecope dorsale D;6;88 x 56 x 26;x 1386-1474, y +53, z +80;PETG-CF imprimé
+structure;ecope dorsale G;6;88 x 56 x 26;x 1386-1474, y -53, z +80;PETG-CF imprimé
+structure;ecope ventrale;6;88 x 50 x 26;x 1406-1494, y +0, z -98;PETG-CF imprimé
+train;train principal D;330;90 x 56 x 70;x 1288-1378, y +200, z -55;— (retract acheté)
+train;train principal G;330;90 x 56 x 70;x 1288-1378, y -200, z -55;— (retract acheté)
+train;puits de train avant;280;120 x 60 x 62;x 560-680, y +0, z -62;CTP + carbone

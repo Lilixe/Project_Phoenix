@@ -146,7 +146,7 @@ for nom, sens in (("engine_face", 1), ("jet_inlet", -1), ("secondary_air", -1)):
         n = -n  # normales tournées vers l'extérieur du domaine
     debit = rho_face * np.einsum("ij,ij->i", u, n) * aires  # kg/s par cellule
     effort_moteur += entier * (((face.cell_data["p"] - p_amb) * aires)[:, None] * n + u * debit[:, None]).sum(axis=0)
-    # La pression de la dernière itération peut s'écarter de beaucoup de sa moyenne (rev J : celle du jet bat d'une
+    # La pression de la dernière itération peut s'écarter de beaucoup de sa moyenne (Phoenix : celle du jet bat d'une
     # borne pMin/pMax à l'autre) : le terme de pression est ramené, comme les efforts sur les parois, à la moyenne
     # des 200 dernières itérations de la pression moyenne de la face (mesure pression_<face> de main.py)
     try:

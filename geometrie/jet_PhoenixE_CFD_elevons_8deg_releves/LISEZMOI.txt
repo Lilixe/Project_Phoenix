@@ -1,0 +1,42 @@
+GEOMETRIE AVEC ELEVONS BRAQUES
+==============================
+
+Braquage : -8,0 deg, BORD DE FUITE VERS LE HAUT (a cabrer), sur les deux demi-ailes.
+  emprise            y 130 a 686 mm, nervure de 10 mm (y 300-310) comprise
+  charniere          78 % de corde
+  raccord            progressif (smoothstep) sur 2 x 6 % de corde -> surface continue,
+                     PAS de fente
+  decrochement       4 mm de long aux deux extremites
+  bord de fuite      +30,0 mm a y 130 ; +7,0 mm a y 686
+
+Tout le reste est RIGOUREUSEMENT identique a le Phoenix (dossier jet_Phoenix_CFD) :
+meme fuselage, meme entree plaquee, meme tuyere directe, memes surfaces de mesure,
+meme disque jet_inlet (O52 a x 1610, 2123,5 mm2). Les deux calculs sont donc
+soustractibles terme a terme.
+
+FICHIERS
+  jet_PhoenixE_elevons8_regions_marque.stl   corps, zones marquees :
+                                          solid corps / solid engine_face / solid jet_inlet
+  jet_PhoenixE_elevons8_ouvertures.stl       21 surfaces de mesure (identiques Phoenix)
+  jet_PhoenixE_elevons8_regions_step.zip     STEP du corps
+  CL_ecoulement_interne_PhoenixE.json        conditions limites + bloc "elevons"
+  VERIFICATION_PhoenixE.txt                  controles bruts
+  PhoenixE_elevons.png                       vue 3/4 arriere + coupes comparees a le Phoenix
+
+A LANCER A alpha = 9 deg
+  - la polaire propre Phoenix a un point mesure a 9 deg : Cm_delta et Cz_delta se lisent
+    par difference directe, sans interpolation ;
+  - le Cz attendu a 9 deg braque (~0,30) tombe sur le Cz propre a 6 deg (0,297), donc la
+    trainee de trim se lit a PORTANCE EGALE : Cx(JE, 9 deg) - Cx(J, 6 deg).
+  La meme geometrie sert a d'autres incidences sans rien regenerer ; 18 deg est le
+  second cas le plus utile (la trainee de trim y coute le plus).
+
+DEPOUILLEMENT (a incidence identique entre les deux calculs)
+  Cm_delta par degre releve = [Cm(JE) - Cm(J)] / 8
+  Cz_delta par degre releve = [Cz(JE) - Cz(J)] / 8
+  Trainee de trim : comparer A PORTANCE EGALE, pas a incidence egale.
+
+Reference rev D (variante V1P_E6, memes elevons) : Cm_delta +0,0071 et Cz_delta -0,019
+par degre releve.
+
+Detail complet : NOTE_PhoenixE.md, a la racine de geometrie\.

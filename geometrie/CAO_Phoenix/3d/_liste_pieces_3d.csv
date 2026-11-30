@@ -1,0 +1,10 @@
+piece;formats;L_mm;l_mm;h_mm;volume_cm3;materiau;note
+enveloppe_externe_Phoenix;step+stl;1966.7;1401.0;483.1;56373.5;reference;ligne externe complete, pour plug et moules
+conduit_caret_D;stl+step;562.5;137.2;116.0;167.3;PA12 ou PETG-CF;branche d admission, paroi 1,5 mm, x 648-1210
+conduit_caret_G;stl+step;562.5;137.2;116.0;167.3;PA12 ou PETG-CF;branche d admission, paroi 1,5 mm, x 648-1210
+fut_fusion_O82;stl+step;165.1;85.1;85.1;64.9;PA12 ou PETG-CF;collecteur en Y -> O82, paroi 1,5 mm, x 1210-1375
+tube_poussee;step+stl;390.1;59.1;59.1;35.6;inox 321 ou titane 0,5 mm;tuyere directe O52 -> O53, paroi 0,5 mm, x 1610-2000 — a rouler en inox
+ecope_dorsale_D;stl;88.0;56.0;14.0;16.6;PETG-CF;hotte d ouie, 14 mm, parois 2 mm
+ecope_dorsale_G;stl;88.0;56.0;14.0;16.6;PETG-CF;hotte d ouie, 14 mm, parois 2 mm
+ecope_ventrale;stl;88.0;50.0;14.0;15.2;PETG-CF;hotte d ouie, 14 mm, parois 2 mm
+pattes_tube_x3;stl;14.0;27.3;27.3;7.1;inox 304, 1,5 x 20 x 60 mm;3 pattes a 120 deg, x 1650-1664 — a decouper dans de l inox 1,5 mm
