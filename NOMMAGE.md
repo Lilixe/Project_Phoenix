@@ -42,3 +42,25 @@ rendu daté, on ne le corrige pas après coup. La table ci-dessus suffit à le r
   `.gitattributes` a suivi leurs nouveaux noms ;
 - les 54 scripts Python compilent, les 11 chemins construits à l'exécution pointent
   tous sur un dossier existant, et la chaîne CAO s'importe de bout en bout.
+
+## Côté documents du projet Claude
+
+Les documents **normatifs** — ceux qu'on ouvre pour construire ou pour voler — ont été
+renommés et mis à jour :
+
+| avant | après |
+|---|---|
+| `SYNTHESE-PROJET-revJ.md` | `SYNTHESE-PROJET-Phoenix.md` |
+| `REFERENCE-revJ-synthese-definitive.md` | `REFERENCE-Phoenix-synthese-definitive.md` |
+| `DOSSIER-CAO-revJ-modele-et-nomenclature.md` | `DOSSIER-CAO-Phoenix-modele-et-nomenclature.md` |
+| `placard-de-limitations-...-revJ.md` | `placard-de-limitations-...-Phoenix.md` |
+| `liaison-pied-de-derive-revJ.md` | `liaison-pied-de-derive-Phoenix.md` |
+| `ANNEXE-lexique-formules-et-conventions.md` | *(nom inchangé, contenu aligné)* |
+
+Les **onze notes d'analyse de la campagne** — thermique, modes dynamiques, flottement, entrée
+d'air, résultats, implantation, charges, polaire équilibrée, elevons braqués, entrée plaquée —
+gardent leur nom en `revJ`. Même raison que pour les journaux d'`archives/` : ce sont des
+comptes rendus datés d'une campagne qui s'appelait alors ainsi. Les renommer sans réécrire
+leur contenu créerait un document nommé « Phoenix » dont le texte parle de la révision J ;
+les réécrire reviendrait à retoucher un relevé après coup. La synthèse et la référence,
+elles, portent les chiffres définitifs.
